@@ -77,6 +77,60 @@
       "description": "Avatar for Emily C.",
       "imageUrl": "https://images.unsplash.com/photo-1562337404-3044c84ac061?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxlfGVufDB8fHx8MTc2MjY3MzU2MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman smile"
+    },
+    {
+      "id": "vendor-catering-1",
+      "description": "A professional catering setup for an event.",
+      "imageUrl": "https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "catering setup"
+    },
+    {
+      "id": "vendor-media-1",
+      "description": "A photographer capturing a wedding moment.",
+      "imageUrl": "https://images.unsplash.com/photo-1511281420552-c0e39a046a69?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "wedding photography"
+    },
+    {
+      "id": "vendor-decor-1",
+      "description": "Elaborate stage decoration for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1623979929845-659f7543599b?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "stage decoration"
+    },
+    {
+      "id": "vendor-entertainment-1",
+      "description": "A DJ playing music at a party.",
+      "imageUrl": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "DJ party"
+    },
+    {
+      "id": "vendor-beauty-1",
+      "description": "A makeup artist applying makeup to a bride.",
+      "imageUrl": "https://images.unsplash.com/photo-1616197595324-a7pd363223cb?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "bridal makeup"
+    },
+    {
+      "id": "vendor-logistics-1",
+      "description": "A fleet of luxury cars for an event.",
+      "imageUrl": "https://images.unsplash.com/photo-1617469767050-14e3b3b2472d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "luxury cars"
+    },
+    {
+      "id": "vendor-catering-2",
+      "description": "A chef preparing food at a live counter.",
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "chef cooking"
+    },
+    {
+      "id": "vendor-media-2",
+      "description": "A drone flying to capture an event from above.",
+      "imageUrl": "https://images.unsplash.com/photo-1527153966993-36c4a593840b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%D%3D",
+      "imageHint": "drone videography"
+    },
+    {
+      "id": "vendor-decor-2",
+      "description": "An outdoor event setup with beautiful lighting.",
+      "imageUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "outdoor lighting"
     }
   ]
 }

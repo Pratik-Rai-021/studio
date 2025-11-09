@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Navbar from '@/components/layout/navbar';
 import Footer from '@/components/layout/footer';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import AiChatbot from '@/components/shared/ai-chatbot';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -29,11 +30,10 @@ export default function RootLayout({
             <main className="flex-grow">{children}</main>
             <Footer />
           </div>
+          <AiChatbot />
           <Toaster />
         </FirebaseClientProvider>
       </body>
     </html>
   );
 }
-
-    
