@@ -1,9 +1,8 @@
 'use client';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Search } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
 
 export default function HeroSection() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-banner');
@@ -28,17 +27,10 @@ export default function HeroSection() {
         <p className="mt-4 max-w-2xl text-lg md:text-xl text-shadow">
           Find and book the best vendors for your wedding, party, or corporate event.
         </p>
-        <div className="mt-8 w-full max-w-2xl">
-          <div className="flex w-full items-center space-x-2 rounded-lg bg-white p-2 shadow-lg">
-            <Input
-              type="text"
-              placeholder="Search for services like 'DJ', 'Catering'..."
-              className="flex-grow border-0 text-base text-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
-            />
-            <Button type="submit" size="icon" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
-              <Search className="h-5 w-5" />
+        <div className="mt-8">
+            <Button asChild size="lg" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
+                <Link href="/categories">Browse Vendors</Link>
             </Button>
-          </div>
         </div>
       </div>
     </section>
