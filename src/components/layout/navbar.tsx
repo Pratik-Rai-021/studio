@@ -19,7 +19,7 @@ import {
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/categories', label: 'Services' },
+  { href: '/categories', label: 'Categories' },
   { href: '/contact', label: 'Contact Us' },
   { href: '/vendor/dashboard', label: 'For Vendors' },
 ];

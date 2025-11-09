@@ -7,40 +7,40 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    id: 'dj',
-    title: 'DJ Services',
-    description: 'Top-rated DJs to keep your party alive all night long.',
-    imageId: 'service-dj',
+    id: 'venue-decor',
+    title: 'Venue & Decor',
+    description: 'Stunning venues, tents, floral arrangements, and lighting.',
+    imageId: 'service-venue',
   },
   {
-    id: 'tent',
-    title: 'Tent & Decor',
-    description: 'Beautiful and sturdy tents for any outdoor occasion.',
-    imageId: 'service-tent',
+    id: 'entertainment',
+    title: 'Entertainment',
+    description: 'DJs, live bands, anchors, and traditional performers to light up your event.',
+    imageId: 'service-entertainment',
   },
   {
     id: 'catering',
-    title: 'Catering',
-    description: 'Delicious multi-cuisine options to delight your guests.',
+    title: 'Catering & Food',
+    description: 'Delicious multi-cuisine packages, live counters, and dessert stalls.',
     imageId: 'service-catering',
   },
-    {
-    id: 'photography',
-    title: 'Photography',
-    description: 'Capture your precious moments with our professional photographers.',
+  {
+    id: 'media',
+    title: 'Media & Coverage',
+    description: 'Capture every moment with professional photographers and videographers.',
     imageId: 'service-photography',
   },
   {
-    id: 'decoration',
-    title: 'Decoration',
-    description: 'Stunning and creative decorations to transform your venue.',
-    imageId: 'service-decoration',
+    id: 'beauty-styling',
+    title: 'Beauty & Styling',
+    description: 'Expert bridal makeup, groom styling, and mehendi artists.',
+    imageId: 'service-beauty',
   },
   {
-    id: 'mc',
-    title: 'Master of Ceremony',
-    description: 'Engaging and professional MCs to host your event smoothly.',
-    imageId: 'service-mc',
+    id: 'logistics',
+    title: 'Logistics & Rentals',
+    description: 'Car rentals, power backup, and furniture for a seamless event.',
+    imageId: 'service-logistics',
   },
 ];
 
@@ -106,5 +106,62 @@ export const FAQS: FaqItem[] = [
         value: 'item-5',
         question: 'How are payments handled?',
         answer: 'We use Razorpay for secure payments. A partial payment is held in escrow and released to the vendor after the service is completed to your satisfaction.'
+    }
+];
+
+export const CATEGORIES: Service[] = [
+    {
+        id: 'venue-decor',
+        title: 'Venue & Decor',
+        description: 'Tents, stages, floral decor, lighting, and seating arrangements.',
+        imageId: 'service-venue'
+    },
+    {
+        id: 'entertainment',
+        title: 'Entertainment',
+        description: 'DJs, live bands, anchors, dhol performers, and magicians.',
+        imageId: 'service-entertainment'
+    },
+    {
+        id: 'catering',
+        title: 'Catering & Food',
+        description: 'Veg/Non-Veg packages, live counters, dessert stalls, and bartending.',
+        imageId: 'service-catering'
+    },
+    {
+        id: 'media',
+        title: 'Media & Coverage',
+        description: 'Photography, videography, drone shots, and photo booths.',
+        imageId: 'service-photography'
+    },
+    {
+        id: 'beauty-styling',
+        title: 'Beauty & Styling',
+        description: 'Bridal makeup, mehendi artists, hair stylists, and saree drapers.',
+        imageId: 'service-beauty'
+    },
+    {
+        id: 'logistics',
+        title: 'Logistics & Rentals',
+        description: 'Car rentals, power backup, furniture, and portable toilets.',
+        imageId: 'service-logistics'
+    },
+    {
+        id: 'gifting',
+        title: 'Gifting & Customization',
+        description: 'Return gifts, invitation cards, and custom welcome boards.',
+        imageId: 'service-gifting'
+    },
+    {
+        id: 'support',
+        title: 'Event Support',
+        description: 'Bouncers, event managers, clean-up crews, and fire safety.',
+        imageId: 'service-support'
+    },
+    {
+        id: 'corporate',
+        title: 'Corporate & College',
+        description: 'AV equipment, LED walls, corporate catering, and fest setups.',
+        imageId: 'service-corporate'
     }
 ];

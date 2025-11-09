@@ -7,16 +7,16 @@
       "imageHint": "event decoration"
     },
     {
-      "id": "service-dj",
-      "description": "DJ performing at a party.",
-      "imageUrl": "https://images.unsplash.com/photo-1647885672601-da4e2f8eaf94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaiUyMHBhcnR5fGVufDB8fHx8MTc2MjY1MjY1OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dj party"
+      "id": "service-venue",
+      "description": "A beautifully decorated event venue.",
+      "imageUrl": "https://images.unsplash.com/photo-1425421598808-4a22ce59cc97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxldmVudCUyMHZlbnVlfGVufDB8fHx8MTc2MjU5MjQ0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event venue"
     },
     {
-      "id": "service-tent",
-      "description": "A large event tent set up outdoors.",
-      "imageUrl": "https://images.unsplash.com/photo-1758489381587-954e72bcacf0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxldmVudCUyMHRlbnR8ZW58MHx8fHwxNzYyNTk1ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "event tent"
+      "id": "service-entertainment",
+      "description": "A live band performing on stage at an event.",
+      "imageUrl": "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsaXZlJTIwYmFuZHxlbnwwfHx8fDE3NjI2ODA3MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "live band"
     },
     {
       "id": "service-catering",
@@ -31,16 +31,34 @@
       "imageHint": "photographer event"
     },
     {
-      "id": "service-decoration",
-      "description": "Elaborate decorations at a wedding.",
-      "imageUrl": "https://images.unsplash.com/photo-1625038032515-308ab14d10b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZGVjb3JhdGlvbnxlbnwwfHx8fDE3NjI1NzM2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding decoration"
+      "id": "service-beauty",
+      "description": "A bride getting her makeup done.",
+      "imageUrl": "https://images.unsplash.com/photo-1707576618343-26a1b377ca7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYyNjgwNzAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal makeup"
     },
     {
-      "id": "service-mc",
-      "description": "An MC hosting an event on stage.",
-      "imageUrl": "https://images.unsplash.com/photo-1702562546664-324ae7785286?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxldmVudCUyMGhvc3R8ZW58MHx8fHwxNzYyNjc5NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "event host"
+      "id": "service-logistics",
+      "description": "A luxury car decorated for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1571394111091-d3edac39a32b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MjYxNjcyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding car"
+    },
+    {
+      "id": "service-gifting",
+      "description": "A collection of customized return gifts for an event.",
+      "imageUrl": "https://images.unsplash.com/photo-1591313558566-96492bbec45d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxldmVudCUyMGdpZnRzfGVufDB8fHx8MTc2MjY4MDcwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event gifts"
+    },
+    {
+      "id": "service-support",
+      "description": "Security staff managing an event entrance.",
+      "imageUrl": "https://images.unsplash.com/photo-1485230405346-71acb9518d9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxldmVudCUyMHNlY3VyaXR5fGVufDB8fHx8MTc2MjY4MDcwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event security"
+    },
+    {
+      "id": "service-corporate",
+      "description": "A corporate event setup with a large LED screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1561489396-888724a1543d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb3Jwb3JhdGUlMjBldmVudHxlbnwwfHx8fDE3NjI2NTI2NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate event"
     },
     {
       "id": "testimonial-1",
