@@ -150,7 +150,7 @@ export default function Navbar() {
               className="hidden md:flex items-center gap-2 text-sm relative"
               onMouseLeave={() => setHoveredLink(null)}
             >
-              {NAV_LINks.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
