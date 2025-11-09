@@ -9,10 +9,18 @@ import { useToast } from '@/hooks/use-toast';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { useUser } from '@/firebase';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useEffect, useState } from 'react';
 
 export default function SettingsPage() {
   const { toast } = useToast();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
 
   const handleUpdateProfile = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,6 +44,30 @@ export default function SettingsPage() {
       title: 'Account Deletion Requested',
       description: 'We have received your request. Your account will be deleted in 30 days.',
     });
+  }
+
+  // Render a loading state if not mounted or user is loading
+  if (!isMounted || isUserLoading) {
+    return (
+        <PageTransition>
+            <div className="container mx-auto max-w-4xl py-16 px-4">
+                <div className="mb-8">
+                    <Skeleton className="h-9 w-48" />
+                    <Skeleton className="h-6 w-72 mt-2" />
+                </div>
+                <div className="w-full">
+                    <div className="grid w-full grid-cols-3 h-10 bg-muted rounded-md p-1">
+                        <Skeleton className="h-full w-full" />
+                        <Skeleton className="h-full w-full" />
+                        <Skeleton className="h-full w-full" />
+                    </div>
+                    <div className="mt-6">
+                        <Skeleton className="h-64 w-full" />
+                    </div>
+                </div>
+            </div>
+        </PageTransition>
+    );
   }
 
   return (
