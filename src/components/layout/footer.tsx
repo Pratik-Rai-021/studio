@@ -1,7 +1,16 @@
+'use client';
+
 import Link from 'next/link';
 import { PartyPopper, Twitter, Facebook, Instagram } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function Footer() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-card border-t mt-16">
       <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
@@ -65,7 +74,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t border-border pt-8">
-          <p className="text-base text-muted-foreground xl:text-center">&copy; {new Date().getFullYear()} BookWise Events, Inc. All rights reserved.</p>
+          <p className="text-base text-muted-foreground xl:text-center">&copy; {year} BookWise Events, Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>
