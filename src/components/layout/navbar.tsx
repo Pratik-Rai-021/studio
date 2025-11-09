@@ -10,7 +10,7 @@ import {
   SheetDescription,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { Menu, LogOut } from 'lucide-react';
+import { Menu, LogOut, Settings } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useUser, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
@@ -34,6 +34,7 @@ const NAV_LINKS = [
   { href: '/vendor/dashboard', label: 'Vendors' },
   { href: '/volunteer/signup', label: 'Volunteers' },
   { href: '/contact', label: 'Contact Us' },
+  { href: '/settings', label: 'Settings'},
 ];
 
 // Helper function to get user initials
@@ -71,6 +72,11 @@ const UserMenu = () => {
             </p>
           </div>
         </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <Settings className="mr-2 h-4 w-4" />
+          <span>Settings</span>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
@@ -144,7 +150,7 @@ export default function Navbar() {
               className="hidden md:flex items-center gap-2 text-sm relative"
               onMouseLeave={() => setHoveredLink(null)}
             >
-              {NAV_LINKS.map((link) => (
+              {NAV_LINks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
