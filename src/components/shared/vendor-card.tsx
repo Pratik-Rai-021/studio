@@ -66,7 +66,7 @@ export default function VendorCard({ vendor }: VendorCardProps) {
         </CardHeader>
         <CardContent className="flex-grow">
           <p className="text-sm text-muted-foreground">
-            Starting from <span className="font-bold text-foreground">₹{vendor.startingPrice.toLocaleString()}</span>
+            Starting from <span className="font-bold text-foreground">₹{vendor.startingPrice.toLocaleString('en-IN')}</span>
           </p>
         </CardContent>
         <CardFooter>

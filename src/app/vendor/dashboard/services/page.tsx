@@ -50,7 +50,7 @@ export default function VendorServicesPage() {
                             <CardDescription>{service.category}</CardDescription>
                         </CardHeader>
                         <CardContent className="flex-grow">
-                            <p className="text-2xl font-bold">₹{service.price.toLocaleString()}</p>
+                            <p className="text-2xl font-bold">₹{service.price.toLocaleString('en-IN')}</p>
                             <p className="text-sm text-muted-foreground">Starting Price</p>
                         </CardContent>
                         <CardFooter className="flex gap-2">
