@@ -7,13 +7,13 @@ import { z } from 'zod';
 import { DEMO_VENDORS } from '@/lib/demo-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar as CalendarIcon } from 'lucide-react';
+import { Calendar as CalendarIcon, MessageSquare } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useEffect, useState } from 'react';
@@ -64,7 +64,7 @@ export default function BookingPage() {
       <div className="container mx-auto max-w-4xl py-16 px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
-            <Card>
+            <Card className="flex flex-col h-full">
               {image && (
                 <div className="relative h-64 w-full">
                   <Image src={image.imageUrl} alt={vendor.name} layout="fill" className="object-cover rounded-t-lg" data-ai-hint={image.imageHint}/>
@@ -74,10 +74,15 @@ export default function BookingPage() {
                 <CardTitle className="font-headline text-2xl">{vendor.name}</CardTitle>
                 <CardDescription>{vendor.category} in {vendor.location}</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="flex-grow">
                 <p>Starting from <span className="font-bold">₹{vendor.startingPrice.toLocaleString('en-IN')}</span></p>
                 <p className="text-sm text-muted-foreground mt-2">Complete the form to get a detailed quote and proceed to payment.</p>
               </CardContent>
+              <CardFooter>
+                 <Button variant="outline" className="w-full">
+                    <MessageSquare className="mr-2 h-4 w-4" /> Chat with Vendor
+                  </Button>
+              </CardFooter>
             </Card>
           </div>
           <div>

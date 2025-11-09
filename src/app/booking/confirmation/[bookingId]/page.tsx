@@ -1,9 +1,9 @@
 'use client';
 import { useParams } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { CheckCircle2, Home } from 'lucide-react';
+import { CheckCircle2, Home, Phone, MessageSquare } from 'lucide-react';
 import PageTransition from '@/components/animations/page-transition';
 
 export default function BookingConfirmationPage() {
@@ -24,15 +24,26 @@ export default function BookingConfirmationPage() {
           <CardContent className="space-y-6">
             <p className="text-muted-foreground">
               Your booking with ID <span className="font-mono text-primary font-semibold">{bookingId}</span> has been successfully placed.
-              You will receive a confirmation email shortly with all the details.
+              You can now contact the vendor directly.
             </p>
-            <Button asChild>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+               <Button variant="outline">
+                  <MessageSquare className="mr-2 h-4 w-4" /> Chat with Vendor
+                </Button>
+                <Button>
+                  <Phone className="mr-2 h-4 w-4" /> Call Vendor
+                </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">To protect your privacy, calls are made using a masked number.</p>
+          </CardContent>
+          <CardFooter className="flex-col gap-4">
+             <Button asChild>
               <Link href="/">
                 <Home className="mr-2 h-4 w-4" />
                 Go to Homepage
               </Link>
             </Button>
-          </CardContent>
+          </CardFooter>
         </Card>
       </div>
     </PageTransition>
