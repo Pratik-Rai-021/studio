@@ -14,6 +14,11 @@ const complianceBadges = [
 ];
 
 export default function VendorDashboardPage() {
+    const upcomingBookings = 5;
+    const pendingPayout = 25000;
+    const newLeads = 12;
+    const rating = 4.8;
+    
     return (
         <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2 space-y-8">
@@ -26,19 +31,19 @@ export default function VendorDashboardPage() {
                         {/* Placeholder for stats */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                             <div>
-                                <p className="text-2xl font-bold">5</p>
+                                <p className="text-2xl font-bold">{upcomingBookings}</p>
                                 <p className="text-sm text-muted-foreground">Upcoming Bookings</p>
                             </div>
                             <div>
-                                <p className="text-2xl font-bold">₹25,000</p>
+                                <p className="text-2xl font-bold">₹{pendingPayout.toLocaleString('en-IN')}</p>
                                 <p className="text-sm text-muted-foreground">Pending Payout</p>
                             </div>
                             <div>
-                                <p className="text-2xl font-bold">12</p>
+                                <p className="text-2xl font-bold">{newLeads}</p>
                                 <p className="text-sm text-muted-foreground">New Leads</p>
                             </div>
                              <div>
-                                <p className="text-2xl font-bold">4.8/5</p>
+                                <p className="text-2xl font-bold">{rating}/5</p>
                                 <p className="text-sm text-muted-foreground">Your Rating</p>
                             </div>
                         </div>
