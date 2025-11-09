@@ -1,11 +1,20 @@
+'use client';
+
 import PageTransition from '@/components/animations/page-transition';
 import Faq from '@/components/contact/faq';
 import ContactForm from '@/components/contact/contact-form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Phone, MessageCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function ContactPage() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <PageTransition>
       <div className="container mx-auto max-w-6xl py-16 px-4 sm:px-6 lg:px-8">
@@ -21,7 +30,7 @@ export default function ContactPage() {
                 <CardTitle className="font-headline">Send us a message</CardTitle>
               </CardHeader>
               <CardContent>
-                <ContactForm />
+                {isMounted ? <ContactForm /> : <div className="h-[450px]" />}
               </CardContent>
             </Card>
           </div>
@@ -46,7 +55,7 @@ export default function ContactPage() {
             </Card>
             <div id="faq">
                 <h2 className="text-2xl font-headline font-bold mb-4">Frequently Asked Questions</h2>
-                <Faq />
+                {isMounted ? <Faq /> : <div className="h-[300px]" />}
             </div>
           </div>
         </div>
