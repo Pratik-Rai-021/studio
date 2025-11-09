@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Star, MapPin } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
 
 export type Vendor = {
   id: string;
@@ -51,13 +52,13 @@ export default function VendorCard({ vendor }: VendorCardProps) {
         </div>
         <CardHeader>
           <CardTitle>{vendor.name}</CardTitle>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground flex-wrap">
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
               <span>{vendor.rating.toFixed(1)}</span>
               <span>({vendor.reviews} reviews)</span>
             </div>
-            <span className='text-muted-foreground'>•</span>
+            <span className='text-muted-foreground hidden sm:inline'>•</span>
             <div className="flex items-center gap-1">
               <MapPin className="w-4 h-4" />
               <span>{vendor.location}</span>
@@ -70,7 +71,9 @@ export default function VendorCard({ vendor }: VendorCardProps) {
           </p>
         </CardContent>
         <CardFooter>
-          <Button className="w-full" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>Book Now</Button>
+          <Button asChild className="w-full" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
+            <Link href={`/vendor/${vendor.id}/book`}>Book Now</Link>
+          </Button>
         </CardFooter>
       </Card>
     </motion.div>
