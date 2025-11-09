@@ -38,7 +38,9 @@ const UserMenu = () => {
   const auth = useAuth();
 
   const handleLogout = async () => {
-    await signOut(auth);
+    if (auth) {
+      await signOut(auth);
+    }
   };
 
   return (
@@ -86,7 +88,7 @@ export default function Navbar() {
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline sm:inline-block">EventDeck</span>
+            <span className="font-bold font-headline sm:inline-block">BookWise</span>
           </Link>
         </div>
         
@@ -123,7 +125,7 @@ export default function Navbar() {
           </div>
         ) : (
           <>
-            <nav className="flex items-center gap-6 text-sm">
+            <nav className="hidden md:flex items-center gap-6 text-sm">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}

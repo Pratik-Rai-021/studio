@@ -44,6 +44,7 @@ export default function SignupPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!auth) return;
     try {
       await createUserWithEmailAndPassword(auth, values.email, values.password);
       toast({
@@ -62,11 +63,11 @@ export default function SignupPage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4">
+      <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-8 md:py-12">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
-            <CardDescription>Join EventDeck to start planning your perfect event.</CardDescription>
+            <CardDescription>Join BookWise Events to start planning your perfect event.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -127,5 +128,3 @@ export default function SignupPage() {
     </PageTransition>
   );
 }
-
-    

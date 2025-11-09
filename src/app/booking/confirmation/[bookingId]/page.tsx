@@ -15,11 +15,11 @@ export default function BookingConfirmationPage() {
       <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4">
         <Card className="w-full max-w-lg text-center">
           <CardHeader>
-            <div className="mx-auto w-fit bg-green-100 dark:bg-green-900/50 p-4 rounded-full">
-              <CheckCircle2 className="h-12 w-12 text-green-600 dark:text-green-400" />
+            <div className="mx-auto w-fit bg-green-100 dark:bg-green-900/50 p-3 md:p-4 rounded-full">
+              <CheckCircle2 className="h-10 w-10 md:h-12 md:w-12 text-green-600 dark:text-green-400" />
             </div>
-            <CardTitle className="font-headline text-3xl mt-4">Booking Confirmed!</CardTitle>
-            <CardDescription className="text-lg">Thank you for choosing EventDeck.</CardDescription>
+            <CardTitle className="font-headline text-2xl md:text-3xl mt-4">Booking Confirmed!</CardTitle>
+            <CardDescription className="text-base md:text-lg">Thank you for choosing BookWise Events.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-muted-foreground">

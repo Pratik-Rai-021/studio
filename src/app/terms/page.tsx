@@ -8,7 +8,7 @@ export default function TermsPage() {
 
   useEffect(() => {
     // This code runs only on the client, after hydration
-    setDate(new Date().toLocaleDateString());
+    setDate(new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }));
   }, []);
   
   const clauses = [
@@ -53,7 +53,7 @@ export default function TermsPage() {
       content: 'Payments are processed via Razorpay. Escrow holds partial payments until service completion. Platform may deduct commission before vendor payout.',
     },
     {
-      title: '11. Call Masking &amp; Communication Clause',
+      title: '11. Call Masking & Communication Clause',
       content: 'All communication must occur via platform channels. Direct contact outside the app may result in loss of protection and penalties.',
     },
     {
@@ -61,7 +61,7 @@ export default function TermsPage() {
       content: 'Vendors and users must not bypass the platform for offline deals. Violations may lead to account suspension and legal action.',
     },
     {
-      title: '13. Account Suspension &amp; Termination',
+      title: '13. Account Suspension & Termination',
       content: 'Platform reserves the right to suspend or terminate accounts for violations, fraud, or misuse.',
     },
     {
@@ -72,16 +72,16 @@ export default function TermsPage() {
 
   return (
     <PageTransition>
-      <div className="bg-card">
-        <div className="container mx-auto py-16 px-4 sm:px-6 lg:px-8">
+      <div className="bg-background">
+        <div className="container mx-auto py-12 md:py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl font-headline font-bold text-center mb-2">Terms & Conditions</h1>
-            <p className="text-center text-muted-foreground mb-12">Last updated: {date || '...'}</p>
+            <h1 className="text-3xl md:text-4xl font-headline font-bold text-center mb-2">Terms & Conditions</h1>
+            <p className="text-center text-muted-foreground mb-8 md:mb-12">Last updated: {date || '...'}</p>
             
             <div className="space-y-8">
               {clauses.map((clause) => (
                 <div key={clause.title}>
-                  <h2 className="text-2xl font-headline font-bold mb-2">{clause.title}</h2>
+                  <h2 className="text-xl md:text-2xl font-headline font-bold mb-2">{clause.title}</h2>
                   <p className="text-muted-foreground leading-relaxed">{clause.content}</p>
                 </div>
               ))}

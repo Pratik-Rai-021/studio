@@ -40,6 +40,7 @@ export default function LoginPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!auth) return;
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
       toast({
@@ -58,11 +59,11 @@ export default function LoginPage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4">
+      <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-8 md:py-12">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
-            <CardDescription>Sign in to continue to EventDeck</CardDescription>
+            <CardDescription>Sign in to continue to BookWise Events</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -110,5 +111,3 @@ export default function LoginPage() {
     </PageTransition>
   );
 }
-
-    

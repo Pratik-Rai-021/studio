@@ -7,7 +7,7 @@ import AiChatbot from '@/components/shared/ai-chatbot';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'EventDeck',
+  title: 'BookWise Events',
   description: 'Your one-stop solution for event planning.',
 };
 

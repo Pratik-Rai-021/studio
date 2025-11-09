@@ -8,7 +8,7 @@ export default function PrivacyPage() {
 
   useEffect(() => {
     // This code runs only on the client, after hydration
-    setDate(new Date().toLocaleDateString());
+    setDate(new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }));
   }, []);
 
   const clauses = [
@@ -44,16 +44,16 @@ export default function PrivacyPage() {
 
   return (
     <PageTransition>
-      <div className="bg-card">
-        <div className="container mx-auto py-16 px-4 sm:px-6 lg:px-8">
+      <div className="bg-background">
+        <div className="container mx-auto py-12 md:py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl font-headline font-bold text-center mb-2">Privacy Policy</h1>
-            <p className="text-center text-muted-foreground mb-12">Last updated: {date || '...'}</p>
+            <h1 className="text-3xl md:text-4xl font-headline font-bold text-center mb-2">Privacy Policy</h1>
+            <p className="text-center text-muted-foreground mb-8 md:mb-12">Last updated: {date || '...'}</p>
             
             <div className="space-y-8">
               {clauses.map((clause) => (
                 <div key={clause.title}>
-                  <h2 className="text-2xl font-headline font-bold mb-2">{clause.title}</h2>
+                  <h2 className="text-xl md:text-2xl font-headline font-bold mb-2">{clause.title}</h2>
                   <p className="text-muted-foreground leading-relaxed">{clause.content}</p>
                 </div>
               ))}

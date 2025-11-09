@@ -49,6 +49,7 @@ export default function VendorDashboardLayout({
   const router = useRouter();
 
   const handleLogout = async () => {
+    if (!auth) return;
     await signOut(auth);
     router.push('/vendor/auth/login');
   };
@@ -60,7 +61,7 @@ export default function VendorDashboardLayout({
           <Link href="/vendor/dashboard" className="flex items-center gap-2">
             <Logo className="size-6 text-primary" />
             <span className="text-lg font-bold group-data-[collapsible=icon]:hidden">
-              EventDeck
+              BookWise
             </span>
           </Link>
           <SidebarTrigger className="hidden md:flex" />
