@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-banner",
+      "description": "A festive event with decorations and lights.",
+      "imageUrl": "https://images.unsplash.com/photo-1653821355736-0c2598d0a63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxldmVudCUyMGRlY29yYXRpb258ZW58MHx8fHwxNzYyNjc5NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event decoration"
+    },
+    {
+      "id": "service-dj",
+      "description": "DJ performing at a party.",
+      "imageUrl": "https://images.unsplash.com/photo-1647885672601-da4e2f8eaf94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaiUyMHBhcnR5fGVufDB8fHx8MTc2MjY1MjY1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dj party"
+    },
+    {
+      "id": "service-tent",
+      "description": "A large event tent set up outdoors.",
+      "imageUrl": "https://images.unsplash.com/photo-1758489381587-954e72bcacf0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxldmVudCUyMHRlbnR8ZW58MHx8fHwxNzYyNTk1ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event tent"
+    },
+    {
+      "id": "service-catering",
+      "description": "A table full of delicious catered food.",
+      "imageUrl": "https://images.unsplash.com/photo-1666951833461-71fc128b6810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmb29kJTIwY2F0ZXJpbmd8ZW58MHx8fHwxNzYyNTkyNDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food catering"
+    },
+    {
+      "id": "service-photography",
+      "description": "A photographer taking pictures at an event.",
+      "imageUrl": "https://images.unsplash.com/photo-1637024225714-14f5056fd2c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwaG90b2dyYXBoZXIlMjBldmVudHxlbnwwfHx8fDE3NjI2Nzk2MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "photographer event"
+    },
+    {
+      "id": "service-decoration",
+      "description": "Elaborate decorations at a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1625038032515-308ab14d10b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZGVjb3JhdGlvbnxlbnwwfHx8fDE3NjI1NzM2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding decoration"
+    },
+    {
+      "id": "service-mc",
+      "description": "An MC hosting an event on stage.",
+      "imageUrl": "https://images.unsplash.com/photo-1702562546664-324ae7785286?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxldmVudCUyMGhvc3R8ZW58MHx8fHwxNzYyNjc5NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event host"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Avatar for Sarah L.",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjU3MzY3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Avatar for Mike R.",
+      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI2NDU4MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Avatar for Emily C.",
+      "imageUrl": "https://images.unsplash.com/photo-1562337404-3044c84ac061?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxlfGVufDB8fHx8MTc2MjY3MzU2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smile"
+    }
+  ]
 }
