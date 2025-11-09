@@ -1,4 +1,5 @@
 
+
 export type Service = {
   id: string;
   title: string;
@@ -158,6 +159,12 @@ export const CATEGORIES: Service[] = [
         title: 'Event Support',
         description: 'Bouncers, event managers, cleaning crews, and valet services.',
         imageId: 'service-support'
+    },
+    {
+        id: 'volunteers',
+        title: 'Volunteers',
+        description: 'Enthusiastic volunteers for event management, guest handling, and support.',
+        imageId: 'service-volunteers'
     },
     {
         id: 'corporate',

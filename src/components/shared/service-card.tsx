@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import type { Service } from '@/lib/constants';
-import { Music, Tent, UtensilsCrossed, Camera, Flower2, Mic, Building, Clapperboard, Gem, Bus, Gift, ShieldCheck, Projector } from 'lucide-react';
+import { Music, Tent, UtensilsCrossed, Camera, Flower2, Mic, Building, Clapperboard, Gem, Bus, Gift, ShieldCheck, Projector, Handshake } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
@@ -21,6 +21,7 @@ const iconMap: { [key: string]: React.ElementType } = {
     'logistics': Bus,
     'gifting': Gift,
     'support': ShieldCheck,
+    'volunteers': Handshake,
     'corporate': Projector,
     // old ones for safety
     'dj': Music,
@@ -41,7 +42,6 @@ export default function ServiceCard({ service }: ServiceCardProps) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5 }}
       whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
       className="h-full"
     >

@@ -2,135 +2,153 @@
   "placeholderImages": [
     {
       "id": "hero-banner",
-      "description": "A festive event with decorations and lights.",
+      "description": "A festive Indian wedding event with decorations and lights.",
       "imageUrl": "https://images.unsplash.com/photo-1653821355736-0c2598d0a63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxldmVudCUyMGRlY29yYXRpb258ZW58MHx8fHwxNzYyNjc5NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "event decoration"
+      "imageHint": "indian wedding"
     },
     {
       "id": "service-venue",
-      "description": "A beautifully decorated event venue.",
+      "description": "A beautifully decorated Indian wedding venue.",
       "imageUrl": "https://images.unsplash.com/photo-1425421598808-4a22ce59cc97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxldmVudCUyMHZlbnVlfGVufDB8fHx8MTc2MjU5MjQ0NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "event venue"
+      "imageHint": "wedding venue"
     },
     {
       "id": "service-entertainment",
-      "description": "A live band performing on stage at an event.",
+      "description": "A live band performing traditional Indian music on stage at an event.",
       "imageUrl": "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsaXZlJTIwYmFuZHxlbnwwfHx8fDE3NjI2ODA3MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "live band"
+      "imageHint": "live music"
     },
     {
       "id": "service-catering",
-      "description": "A table full of delicious catered food.",
+      "description": "A table full of delicious Indian catered food like biryani and curries.",
       "imageUrl": "https://images.unsplash.com/photo-1666951833461-71fc128b6810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmb29kJTIwY2F0ZXJpbmd8ZW58MHx8fHwxNzYyNTkyNDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "food catering"
+      "imageHint": "indian food"
     },
     {
       "id": "service-photography",
-      "description": "A photographer taking pictures at an event.",
+      "description": "A photographer taking pictures at an Indian wedding.",
       "imageUrl": "https://images.unsplash.com/photo-1637024225714-14f5056fd2c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwaG90b2dyYXBoZXIlMjBldmVudHxlbnwwfHx8fDE3NjI2Nzk2MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "photographer event"
+      "imageHint": "wedding photographer"
     },
     {
       "id": "service-beauty",
-      "description": "A bride getting her makeup done.",
+      "description": "An Indian bride getting her makeup done.",
       "imageUrl": "https://images.unsplash.com/photo-1707576618343-26a1b377ca7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYyNjgwNzAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "bridal makeup"
+      "imageHint": "indian bride"
     },
     {
       "id": "service-logistics",
-      "description": "A luxury car decorated for a wedding.",
+      "description": "A luxury car decorated with flowers for an Indian wedding.",
       "imageUrl": "https://images.unsplash.com/photo-1571394111091-d3edac39a32b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MjYxNjcyMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding car"
     },
     {
       "id": "service-gifting",
-      "description": "A collection of customized return gifts for an event.",
+      "description": "A collection of customized Indian return gifts for an event.",
       "imageUrl": "https://images.unsplash.com/photo-1591313558566-96492bbec45d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxldmVudCUyMGdpZnRzfGVufDB8fHx8MTc2MjY4MDcwMHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "event gifts"
+      "imageHint": "indian gifts"
     },
     {
       "id": "service-support",
-      "description": "Security staff managing an event entrance.",
+      "description": "Security staff managing a large Indian wedding entrance.",
       "imageUrl": "https://images.unsplash.com/photo-1485230405346-71acb9518d9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxldmVudCUyMHNlY3VyaXR5fGVufDB8fHx8MTc2MjY4MDcwMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "event security"
     },
     {
       "id": "service-corporate",
-      "description": "A corporate event setup with a large LED screen.",
+      "description": "A corporate event in India with a large LED screen.",
       "imageUrl": "https://images.unsplash.com/photo-1561489396-888724a1543d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb3Jwb3JhdGUlMjBldmVudHxlbnwwfHx8fDE3NjI2NTI2NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "corporate event"
     },
     {
+      "id": "service-volunteers",
+      "description": "A group of happy volunteers at an event in India.",
+      "imageUrl": "https://images.unsplash.com/photo-1760992003988-1f3dbd65fd60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2b2x1bnRlZXJzJTIwZXZlbnR8ZW58MHx8fHwxNzYyNjY1ODgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "volunteers event"
+    },
+    {
       "id": "testimonial-1",
-      "description": "Avatar for Sarah L.",
+      "description": "Avatar for Priya Sharma.",
       "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjU3MzY3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman portrait"
+      "imageHint": "indian woman"
     },
     {
       "id": "testimonial-2",
-      "description": "Avatar for Mike R.",
+      "description": "Avatar for Amit Kumar.",
       "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI2NDU4MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "man portrait"
+      "imageHint": "indian man"
     },
     {
       "id": "testimonial-3",
-      "description": "Avatar for Emily C.",
+      "description": "Avatar for Sunita Reddy.",
       "imageUrl": "https://images.unsplash.com/photo-1562337404-3044c84ac061?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxlfGVufDB8fHx8MTc2MjY3MzU2MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman smile"
+      "imageHint": "woman smiling"
     },
     {
       "id": "vendor-catering-1",
-      "description": "A professional catering setup for an event.",
+      "description": "A professional Indian catering setup for an event.",
       "imageUrl": "https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "catering setup"
     },
     {
       "id": "vendor-media-1",
-      "description": "A photographer capturing a wedding moment.",
+      "description": "A photographer capturing an Indian wedding moment.",
       "imageUrl": "https://images.unsplash.com/photo-1511281420552-c0e39a046a69?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "wedding photography"
     },
     {
       "id": "vendor-decor-1",
-      "description": "Elaborate stage decoration for a wedding.",
+      "description": "Elaborate stage decoration for an Indian wedding.",
       "imageUrl": "https://images.unsplash.com/photo-1623979929845-659f7543599b?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "stage decoration"
     },
     {
       "id": "vendor-entertainment-1",
-      "description": "A DJ playing music at a party.",
+      "description": "A DJ playing Bollywood music at a party.",
       "imageUrl": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "DJ party"
     },
     {
       "id": "vendor-beauty-1",
-      "description": "A makeup artist applying makeup to a bride.",
+      "description": "A makeup artist applying makeup to an Indian bride.",
       "imageUrl": "https://images.unsplash.com/photo-1616197595324-a7pd363223cb?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bridal makeup"
     },
     {
       "id": "vendor-logistics-1",
-      "description": "A fleet of luxury cars for an event.",
+      "description": "A fleet of luxury cars for an Indian wedding.",
       "imageUrl": "https://images.unsplash.com/photo-1617469767050-14e3b3b2472d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "luxury cars"
     },
     {
       "id": "vendor-catering-2",
-      "description": "A chef preparing food at a live counter.",
+      "description": "A chef preparing biryani at a live counter.",
       "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "chef cooking"
     },
     {
       "id": "vendor-media-2",
-      "description": "A drone flying to capture an event from above.",
+      "description": "A drone flying to capture an Indian wedding from above.",
       "imageUrl": "https://images.unsplash.com/photo-1527153966993-36c4a593840b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%D%3D",
       "imageHint": "drone videography"
     },
     {
       "id": "vendor-decor-2",
-      "description": "An outdoor event setup with beautiful lighting.",
-      "imageUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "description": "An outdoor sangeet event setup with beautiful lighting.",
+      "imageUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%D%3D",
       "imageHint": "outdoor lighting"
+    },
+    {
+      "id": "vendor-volunteers-1",
+      "description": "A group of volunteers at a cultural fest.",
+      "imageUrl": "https://images.unsplash.com/photo-1560220604-1985ebfe28b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx2b2x1bnRlZXJzJTIwZ3JvdXB8ZW58MHx8fHwxNzYyNjg4NzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "volunteers group"
+    },
+    {
+      "id": "vendor-volunteers-2",
+      "description": "Volunteers helping with event registration.",
+      "imageUrl": "https://images.unsplash.com/photo-1706759755836-43836ff8af15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxldmVudCUyMHJlZ2lzdHJhdGlvbnxlbnwwfHx8fDE3NjI2ODg3NjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "event registration"
     }
   ]
 }
