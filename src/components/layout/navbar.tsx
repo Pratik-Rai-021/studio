@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/icons/logo';
+import { ThemeToggle } from './theme-toggle';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -95,6 +96,7 @@ export default function Navbar() {
         {isClient && (isMobile ? (
           <div className="flex flex-1 items-center justify-end space-x-2">
              {user && <UserMenu />}
+             <ThemeToggle />
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -137,6 +139,7 @@ export default function Navbar() {
               ))}
             </nav>
             <div className="flex flex-1 items-center justify-end gap-2">
+              <ThemeToggle />
               {isUserLoading ? null : user ? (
                 <UserMenu />
               ) : (
