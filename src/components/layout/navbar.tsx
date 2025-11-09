@@ -110,15 +110,15 @@ export default function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="block px-2 py-1 text-lg"
+                      className="block px-2 py-1 text-lg transition-colors hover:text-primary"
                     >
                       {link.label}
                     </Link>
                   ))}
                    {!user && (
                     <>
-                      <Link href="/auth/login" className="block px-2 py-1 text-lg">Log In</Link>
-                      <Link href="/auth/signup" className="block px-2 py-1 text-lg">Sign Up</Link>
+                      <Link href="/auth/login" className="block px-2 py-1 text-lg transition-colors hover:text-primary">Log In</Link>
+                      <Link href="/auth/signup" className="block px-2 py-1 text-lg transition-colors hover:text-primary">Sign Up</Link>
                     </>
                   )}
                 </nav>
@@ -132,7 +132,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="transition-colors hover:text-foreground/80 text-foreground/60"
+                  className="transition-colors hover:text-primary text-foreground/60"
                 >
                   {link.label}
                 </Link>
