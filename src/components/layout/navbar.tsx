@@ -137,10 +137,9 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="relative px-3 py-2 transition-colors text-foreground/80 hover:text-foreground z-10"
+                  className="relative px-3 py-2 transition-colors text-foreground/80 hover:text-foreground"
                   onMouseEnter={() => setHoveredLink(link.href)}
                 >
-                  {link.label}
                   {hoveredLink === link.href && (
                     <motion.div
                       layoutId="navbar-highlight"
