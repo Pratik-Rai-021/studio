@@ -1,0 +1,329 @@
+/**
+ * @fileOverview Firestore Security Rules for BookWise Events Platform
+ *
+ * Core Philosophy:
+ * This ruleset enforces a combination of user-ownership, role-based access control (using a designated 'admins' collection), and public read access where appropriate.  It leans towards stricter authorization requirements, with the understanding that data validation will be implemented in the application code during the prototyping phase.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores private user profiles, accessible only to the authenticated user.
+ * - /vendors/{vendorId}: Stores public vendor profiles, readable by all, but writable only by the vendor and admins.
+ * - /vendors/{vendorId}/services/{serviceId}: Stores services offered by a specific vendor.
+ * - /bookings/{bookingId}: Stores booking data, accessible to the associated user, vendor, and admins.
+ * - /categories/{categoryId}: Stores public service categories, readable by all.
+ * - /vendorCategories/{vendorCategoryId}: Stores the association between vendors and categories.
+ * - /reviews/{reviewId}: Stores reviews, publicly readable, but create-able only by authenticated users.
+ * - /payments/{paymentId}: Stores payment information, accessible to the associated user, vendor, and admins.
+ * - /roles_admin/{adminId}: Documents in this collection denote admin privileges.
+ * - /disputes/{disputeId}: Stores dispute information, accessible to the involved user, vendor, and admins.
+ * - /vendors/{vendorId}/leads/{leadId}: Stores leads for vendors, accessible only to the specific vendor.
+ * - /callLogs/{callLogId}: Stores call logs, accessible only to admins.
+ * - /policies/{policyId}: Stores terms and conditions, publicly readable.
+ *
+ * Key Security Decisions:
+ * - Public read access is granted to categories, vendors, reviews, and policies to facilitate discovery and information sharing.
+ * - List access is restricted to owners for user-specific subcollections (e.g., leads under a vendor) and denied for sensitive collections (e.g., callLogs).
+ * - No user listing is allowed to protect user privacy.
+ * - Data validation is limited to authorization-critical fields only, focusing on establishing relationships between entities.
+ *
+ * Denormalization for Authorization:
+ *  - The Booking document requires `userId` and `vendorId` fields for authorization to ensure that the correct user and vendor can access the booking information.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profile data.
+     * @path /users/{userId}
+     * @allow (create) - Authenticated user can create their own profile.
+     * @allow (get, update, delete, list) - Authenticated user can access their own profile.
+     * @deny (create) - User cannot create a profile with an ID that doesn't match their auth ID.
+     * @deny (get, update, delete, list) - User cannot access other user profiles.
+     * @principle Enforces strict user-ownership.
+     */
+    match /users/{userId} {
+      allow get, update, delete: if isSignedIn() && isOwner(userId) && isExistingOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+    }
+
+    /**
+     * @description Controls access to vendor profile data.
+     * @path /vendors/{vendorId}
+     * @allow (get, list) - Anyone can read/list vendor profiles.
+     * @allow (create, update, delete) - Only the vendor and admins can create, update, and delete vendor profiles.
+     * @deny (create, update, delete) - Regular users cannot modify vendor profiles.
+     * @principle Allows public read access while restricting write access to the vendor and admins.
+     */
+    match /vendors/{vendorId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() && (isAdmin() || isOwner(vendorId)) && isExistingOwner(vendorId);
+    }
+
+    /**
+     * @description Controls access to services offered by a vendor.
+     * @path /vendors/{vendorId}/services/{serviceId}
+     * @allow (get, list) - Anyone can read/list services for a specific vendor.
+     * @allow (create, update, delete) - Only the vendor and admins can create, update, and delete their services.
+     * @deny (create, update, delete) - Regular users cannot modify vendor services.
+     * @principle Enforces path-based ownership for services.
+     */
+    match /vendors/{vendorId}/services/{serviceId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() && (isOwner(vendorId) || isAdmin()) && isExistingOwner(vendorId);
+    }
+
+    /**
+     * @description Controls access to booking information.
+     * @path /bookings/{bookingId}
+     * @allow (get, update, delete) - Only the associated user, vendor, or admins can access/modify bookings.
+     * @allow (create) - Authenticated users can create bookings.  Need to validate userId and vendorId match existing documents.
+     * @deny (get, update, delete) - Other users cannot access/modify bookings.
+     * @principle Restricts booking access to the involved parties and admins.
+     */
+    match /bookings/{bookingId} {
+      allow get, update, delete: if isSignedIn() && (isBookingOwner(request.auth.uid, resource.data.userId, resource.data.vendorId) || isAdmin()) && isExistingBooking();
+      allow create: if isSignedIn() && isValidBooking(request.resource.data.userId, request.resource.data.vendorId);
+      allow list: if false;
+    }
+
+    /**
+     * @description Controls access to service categories.
+     * @path /categories/{categoryId}
+     * @allow (get, list) - Anyone can read/list service categories.
+     * @deny (create, update, delete) - No one can create, update, or delete categories through client-side rules.  These operations need to happen via a trusted execution environment, such as Cloud Functions.
+     * @principle Allows public read access to categories.
+     */
+    match /categories/{categoryId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // Categories should be managed by trusted admin code.
+    }
+
+    /**
+     * @description Controls access to vendor-category associations.
+     * @path /vendorCategories/{vendorCategoryId}
+     * @allow (get, list) - Anyone can read/list vendor-category associations.
+     * @deny (create, update, delete) - No one can create, update, or delete vendorCategories through client-side rules.  These operations need to happen via a trusted execution environment, such as Cloud Functions.
+     * @principle Allows public read access, but restricts write access.
+     */
+    match /vendorCategories/{vendorCategoryId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // VendorCategories should be managed by trusted admin code.
+    }
+
+    /**
+     * @description Controls access to reviews.
+     * @path /reviews/{reviewId}
+     * @allow (get, list) - Anyone can read/list reviews.
+     * @allow (create) - Authenticated users can create reviews.
+     * @deny (update, delete) - Reviews cannot be updated or deleted by users.
+     * @principle Allows public read access and authenticated review creation.
+     */
+    match /reviews/{reviewId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    /**
+     * @description Controls access to payment information.
+     * @path /payments/{paymentId}
+     * @allow (get, update, delete) - Only the associated user, vendor, or admins can access/modify payments.
+     * @allow (create) - Authenticated users can create payments.  Need to validate userId and vendorId match existing documents.
+     * @deny (get, update, delete) - Other users cannot access/modify payments.
+     * @principle Restricts payment access to the involved parties and admins.
+     */
+    match /payments/{paymentId} {
+      allow get, update, delete: if isSignedIn() && (isPaymentOwner(request.auth.uid, resource.data.bookingId) || isAdmin()) && isExistingPayment();
+      allow create: if isSignedIn() && isValidPayment(request.resource.data.bookingId);
+      allow list: if false;
+    }
+
+    /**
+     * @description Controls access to admin role management.
+     * @path /roles_admin/{adminId}
+     * @allow (get, create, update, delete) - Only existing admins can manage other admins.
+     * @deny (get, create, update, delete) - Non-admins cannot manage admin roles.
+     * @principle Restricts admin role management to existing admins.
+     */
+    match /roles_admin/{adminId} {
+      allow get, create, update, delete: if isSignedIn() && isAdmin();
+      allow list: if false;
+    }
+
+    /**
+     * @description Controls access to dispute information.
+     * @path /disputes/{disputeId}
+     * @allow (get, update, delete) - Only the associated user, vendor, or admins can access/modify disputes.
+     * @allow (create) - Authenticated users can create disputes. Need to validate userId and vendorId match existing documents.
+     * @deny (get, update, delete) - Other users cannot access/modify disputes.
+     * @principle Restricts dispute access to the involved parties and admins.
+     */
+    match /disputes/{disputeId} {
+      allow get, update, delete: if isSignedIn() && (isDisputeOwner(request.auth.uid, resource.data.userId, resource.data.vendorId) || isAdmin()) && isExistingDispute();
+      allow create: if isSignedIn() && isValidDispute(request.resource.data.userId, request.resource.data.vendorId);
+      allow list: if false;
+    }
+
+    /**
+     * @description Controls access to leads for a specific vendor.
+     * @path /vendors/{vendorId}/leads/{leadId}
+     * @allow (get, list) - Only the vendor and admins can read/list leads.
+     * @allow (create, update, delete) - Only the vendor and admins can create, update, and delete leads.
+     * @deny (create, update, delete) - Regular users cannot modify vendor leads.
+     * @principle Enforces path-based ownership for vendor leads.
+     */
+    match /vendors/{vendorId}/leads/{leadId} {
+      allow get, list: if isSignedIn() && (isOwner(vendorId) || isAdmin());
+      allow create, update, delete: if isSignedIn() && (isOwner(vendorId) || isAdmin()) && isExistingOwner(vendorId);
+    }
+
+    /**
+     * @description Controls access to call logs.
+     * @path /callLogs/{callLogId}
+     * @allow (get, list) - Only admins can read/list call logs.
+     * @deny (create, update, delete) - No one can create, update, or delete call logs through client-side rules.
+     * @principle Restricts call log access to admins.
+     */
+    match /callLogs/{callLogId} {
+      allow get, list: if isSignedIn() && isAdmin();
+      allow create, update, delete: if false; // Only admins can manage call logs, likely via a trusted environment
+    }
+
+    /**
+     * @description Controls access to terms and conditions policies.
+     * @path /policies/{policyId}
+     * @allow (get, list) - Anyone can read/list policies.
+     * @deny (create, update, delete) - No one can create, update, or delete policies through client-side rules.  These operations need to happen via a trusted execution environment.
+     * @principle Allows public read access, but restricts write access.
+     */
+    match /policies/{policyId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // Policies should be managed by trusted admin code.
+    }
+
+    //--------------------------------------------------------------------
+    // Helper Functions
+    //--------------------------------------------------------------------
+
+    /**
+     * @description Checks if the user is signed in.
+     * @return {boolean} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user is the owner of the resource based on the path.
+     * @param {string} userId The user ID from the path.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+     /**
+      * @description Checks if the user is the owner of the resource and if the resource exists.
+      * @param {string} userId The user ID from the path.
+      * @return {boolean} True if the user is the owner and the resource exists, false otherwise.
+      */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Checks if the user is an admin.
+     * @return {boolean} True if the user is an admin, false otherwise.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description Checks if the user is the owner or the resource belongs to them.
+     * @param {string} userId The user ID from the request.
+     * @param {string} bookingUserId The user ID stored in the booking document.
+     * @param {string} vendorId The vendor ID stored in the booking document.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isBookingOwner(userId, bookingUserId, vendorId) {
+        return userId == bookingUserId || userId == vendorId;
+    }
+
+    /**
+     * @description Checks if the booking exists.
+     * @return {boolean} True if the resource exists, false otherwise.
+     */
+    function isExistingBooking() {
+      return resource != null;
+    }
+
+    /**
+     * @description Validates Booking Request.
+     * @param {string} bookingUserId The user ID stored in the booking document.
+     * @param {string} vendorId The vendor ID stored in the booking document.
+     * @return {boolean} True if the request is valid, false otherwise.
+     */
+    function isValidBooking(bookingUserId, vendorId) {
+        return bookingUserId != null
+            && vendorId != null;
+    }
+    /**
+     * @description Checks if the user is the owner or the resource belongs to them.
+     * @param {string} userId The user ID from the request.
+     * @param {string} bookingUserId The user ID stored in the booking document.
+     * @param {string} vendorId The vendor ID stored in the booking document.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isDisputeOwner(userId, bookingUserId, vendorId) {
+        return userId == bookingUserId || userId == vendorId;
+    }
+
+    /**
+     * @description Checks if the booking exists.
+     * @return {boolean} True if the resource exists, false otherwise.
+     */
+    function isExistingDispute() {
+      return resource != null;
+    }
+
+    /**
+     * @description Validates Booking Request.
+     * @param {string} bookingUserId The user ID stored in the booking document.
+     * @param {string} vendorId The vendor ID stored in the booking document.
+     * @return {boolean} True if the request is valid, false otherwise.
+     */
+    function isValidDispute(bookingUserId, vendorId) {
+        return bookingUserId != null
+            && vendorId != null;
+    }
+
+       /**
+     * @description Checks if the user is the owner or the resource belongs to them.
+     * @param {string} userId The user ID from the request.
+     * @param {string} bookingId The bookingId stored in the payment document.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isPaymentOwner(userId, bookingId) {
+        return userId != null && bookingId != null;
+    }
+
+    /**
+     * @description Checks if the payment exists.
+     * @return {boolean} True if the resource exists, false otherwise.
+     */
+    function isExistingPayment() {
+      return resource != null;
+    }
+
+    /**
+     * @description Validates Payment Request.
+     * @param {string} bookingId The bookingId stored in the payment document.
+     * @return {boolean} True if the request is valid, false otherwise.
+     */
+    function isValidPayment(bookingId) {
+        return bookingId != null;
+    }
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the BookWise Events platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the user."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the user."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "phone"
+      ]
+    },
+    "Vendor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vendor",
+      "type": "object",
+      "description": "Represents a vendor on the BookWise Events platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the vendor entity."
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Name of the vendor's business."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the vendor.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the vendor."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the vendor."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the vendor's services."
+        }
+      },
+      "required": [
+        "id",
+        "businessName",
+        "email",
+        "phone",
+        "location"
+      ]
+    },
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Represents a service offered by a vendor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the service entity."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:N Service)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the service."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the service."
+        },
+        "availability": {
+          "type": "string",
+          "description": "Availability details of the service."
+        }
+      },
+      "required": [
+        "id",
+        "vendorId",
+        "name",
+        "description",
+        "price",
+        "availability"
+      ]
+    },
+    "Booking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Booking",
+      "type": "object",
+      "description": "Represents a booking made by a user for a vendor's service.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the booking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Booking)"
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:N Booking)"
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "Reference to Service. (Relationship: Service 1:N Booking)"
+        },
+        "bookingDate": {
+          "type": "string",
+          "description": "Date of the booking.",
+          "format": "date-time"
+        },
+        "bookingTime": {
+          "type": "string",
+          "description": "Time of the booking."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the booking (e.g., pending, confirmed, cancelled)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "vendorId",
+        "serviceId",
+        "bookingDate",
+        "bookingTime",
+        "status"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a category of services offered on the platform (e.g., DJ, Tent, Catering).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the category."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the category."
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon associated with the category."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "icon"
+      ]
+    },
+    "VendorCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "VendorCategory",
+      "type": "object",
+      "description": "Connects vendors with categories.",
+      "properties": {
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor N:N Category)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category N:N Vendor)"
+        }
+      },
+      "required": [
+        "vendorId",
+        "categoryId"
+      ]
+    },
+    "Review": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a review given by a user to a vendor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the review entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Review)"
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:N Review)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Rating given by the user (e.g., 1-5 stars)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Comment provided by the user."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date the review was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "vendorId",
+        "rating",
+        "comment",
+        "date"
+      ]
+    },
+    "Payment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Payment",
+      "type": "object",
+      "description": "Represents a payment made through Razorpay.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the payment entity."
+        },
+        "bookingId": {
+          "type": "string",
+          "description": "Reference to Booking. (Relationship: Booking 1:N Payment)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount paid."
+        },
+        "paymentDate": {
+          "type": "string",
+          "description": "Date of the payment.",
+          "format": "date-time"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method used (e.g., credit card, UPI)."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Transaction ID from Razorpay."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the payment (e.g., pending, completed, failed)."
+        }
+      },
+      "required": [
+        "id",
+        "bookingId",
+        "amount",
+        "paymentDate",
+        "paymentMethod",
+        "transactionId",
+        "status"
+      ]
+    },
+    "Admin": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Admin",
+      "type": "object",
+      "description": "Represents an administrator of the BookWise Events platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the admin entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the admin.",
+          "format": "email"
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "Dispute": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Dispute",
+      "type": "object",
+      "description": "Represents a dispute between a user and a vendor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the dispute entity."
+        },
+        "bookingId": {
+          "type": "string",
+          "description": "Reference to Booking. (Relationship: Booking 1:N Dispute)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Dispute)"
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:N Dispute)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the dispute."
+        },
+        "resolution": {
+          "type": "string",
+          "description": "Resolution of the dispute."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the dispute (e.g., open, closed)."
+        }
+      },
+      "required": [
+        "id",
+        "bookingId",
+        "userId",
+        "vendorId",
+        "description",
+        "status"
+      ]
+    },
+    "Lead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lead",
+      "type": "object",
+      "description": "Represents a lead for a vendor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the lead entity."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:N Lead)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Lead)"
+        },
+        "inquiry": {
+          "type": "string",
+          "description": "The user's inquiry or message."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the lead (e.g., new, contacted, converted, ignored)."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the lead creation.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "vendorId",
+        "userId",
+        "inquiry",
+        "status",
+        "date"
+      ]
+    },
+    "CallLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CallLog",
+      "type": "object",
+      "description": "Represents a call log entry, including masking details and breach detection.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the call log entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N CallLog)"
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:N CallLog)"
+        },
+        "callDate": {
+          "type": "string",
+          "description": "Date of the call.",
+          "format": "date-time"
+        },
+        "maskedNumberUsed": {
+          "type": "string",
+          "description": "The masked phone number used for the call."
+        },
+        "breachDetected": {
+          "type": "boolean",
+          "description": "Indicates whether a breach (e.g., sharing direct contact info) was detected during the call."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "vendorId",
+        "callDate",
+        "maskedNumberUsed",
+        "breachDetected"
+      ]
+    },
+    "Policy": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Policy",
+      "type": "object",
+      "description": "Represents a term and condition clause.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the policy entity."
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of Policy (e.g., Terms & Conditions, Privacy Policy, User Cancellation, Vendor Cancellation, Call Masking Breach)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Textual content of the clause."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "content"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership for private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vendors/{vendorId}",
+        "definition": {
+          "entityName": "Vendor",
+          "schema": {
+            "$ref": "#/backend/entities/Vendor"
+          },
+          "description": "Stores vendor profiles. Publicly accessible for discovery but write access restricted to the vendor and admins.",
+          "params": [
+            {
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vendors/{vendorId}/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Stores services offered by a vendor. Path-based ownership. Enables secure listing of services for a specific vendor.",
+          "params": [
+            {
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            },
+            {
+              "name": "serviceId",
+              "description": "The unique identifier for the service."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": {
+            "$ref": "#/backend/entities/Booking"
+          },
+          "description": "Stores booking information.  Security rules will need to ensure only the user who created the booking or the vendor associated with the booking can modify it, as well as admins.",
+          "params": [
+            {
+              "name": "bookingId",
+              "description": "The unique identifier for the booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores service categories. Publicly accessible.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vendorCategories/{vendorCategoryId}",
+        "definition": {
+          "entityName": "VendorCategory",
+          "schema": {
+            "$ref": "#/backend/entities/VendorCategory"
+          },
+          "description": "Stores the association between vendors and categories. Needed for efficient category filtering and vendor listing.",
+          "params": [
+            {
+              "name": "vendorCategoryId",
+              "description": "The unique identifier for the vendor category association. This will probably just be a composite key."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "Stores reviews given by users to vendors. Publicly accessible but creation restricted to authenticated users.",
+          "params": [
+            {
+              "name": "reviewId",
+              "description": "The unique identifier for the review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/payments/{paymentId}",
+        "definition": {
+          "entityName": "Payment",
+          "schema": {
+            "$ref": "#/backend/entities/Payment"
+          },
+          "description": "Stores payment information. Access restricted to the user who made the payment, the vendor receiving the payment, and admins.",
+          "params": [
+            {
+              "name": "paymentId",
+              "description": "The unique identifier for the payment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{adminId}",
+        "definition": {
+          "entityName": "Admin",
+          "schema": {
+            "$ref": "#/backend/entities/Admin"
+          },
+          "description": "Collection used for DBAC (Database-Based Access Control). Existence of a document indicates admin privileges.",
+          "params": [
+            {
+              "name": "adminId",
+              "description": "The unique identifier for the admin."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/disputes/{disputeId}",
+        "definition": {
+          "entityName": "Dispute",
+          "schema": {
+            "$ref": "#/backend/entities/Dispute"
+          },
+          "description": "Stores disputes between users and vendors. Access restricted to the parties involved and admins.",
+          "params": [
+            {
+              "name": "disputeId",
+              "description": "The unique identifier for the dispute."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vendors/{vendorId}/leads/{leadId}",
+        "definition": {
+          "entityName": "Lead",
+          "schema": {
+            "$ref": "#/backend/entities/Lead"
+          },
+          "description": "Stores leads for a vendor. Path-based ownership for leads associated with a specific vendor.",
+          "params": [
+            {
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            },
+            {
+              "name": "leadId",
+              "description": "The unique identifier for the lead."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/callLogs/{callLogId}",
+        "definition": {
+          "entityName": "CallLog",
+          "schema": {
+            "$ref": "#/backend/entities/CallLog"
+          },
+          "description": "Stores call logs with masking details. Access restricted to admins for monitoring and breach detection.",
+          "params": [
+            {
+              "name": "callLogId",
+              "description": "The unique identifier for the call log entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/policies/{policyId}",
+        "definition": {
+          "entityName": "Policy",
+          "schema": {
+            "$ref": "#/backend/entities/Policy"
+          },
+          "description": "Stores terms and conditions clauses. Publicly accessible.",
+          "params": [
+            {
+              "name": "policyId",
+              "description": "The unique identifier for the policy."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to ensure authorization independence, clarity, and scalability. It uses denormalization for authorization, structural segregation for homogeneous security postures, and consistent access modeling patterns.\n\nAuthorization Independence:\n\n*   Access control lists, particularly for collaborative entities, are denormalized to avoid `get()` calls in security rules. For example, the `members` map in collaboration-based collections are duplicated across subcollections where access depends on group membership.\n\nSecure List Operations (QAPs):\n\n*   Structural segregation is used to enable secure list operations.  Collections are segregated based on access requirements.  For instance, public and private data are stored in separate collections to allow listing public data without complex filtering in rules.\n*   Path-based ownership is employed where applicable.  For example, User owned data is nested under `/users/{userId}` which easily allows a user to `list` their own resources without exposing other user's resources.\n\nMembership Map:\n\nThe `members` map is the basis for access control to collaborative entities. It explicitly defines the roles of each user, enabling straightforward and secure rules."
+  }
+}
