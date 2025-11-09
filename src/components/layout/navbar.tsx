@@ -19,6 +19,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/icons/logo';
 import { ThemeToggle } from './theme-toggle';
+import { motion } from 'framer-motion';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -78,6 +79,7 @@ export default function Navbar() {
   const isMobile = useIsMobile();
   const { user, isUserLoading } = useUser();
   const [isClient, setIsClient] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
   useEffect(() => {
     setIsClient(true);
@@ -127,14 +129,26 @@ export default function Navbar() {
           </div>
         ) : (
           <>
-            <nav className="hidden md:flex items-center gap-6 text-sm">
+            <nav 
+              className="hidden md:flex items-center gap-2 text-sm relative"
+              onMouseLeave={() => setHoveredLink(null)}
+            >
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="transition-colors hover:text-primary text-foreground/60"
+                  className="relative px-3 py-2 transition-colors text-foreground/80 hover:text-foreground z-10"
+                  onMouseEnter={() => setHoveredLink(link.href)}
                 >
                   {link.label}
+                  {hoveredLink === link.href && (
+                    <motion.div
+                      layoutId="navbar-highlight"
+                      className="absolute inset-0 bg-secondary rounded-md"
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                    />
+                  )}
+                   <span className="relative">{link.label}</span>
                 </Link>
               ))}
             </nav>
