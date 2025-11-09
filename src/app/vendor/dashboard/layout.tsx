@@ -69,15 +69,18 @@ export default function VendorDashboardLayout({
           <SidebarMenu className="w-full p-2">
             {VENDOR_NAV_LINKS.map((link) => (
               <SidebarMenuItem key={link.href}>
-                <Link href={link.href} legacyBehavior passHref>
+                <Link href={link.href}>
                   <SidebarMenuButton
+                    asChild
                     tooltip={{
                       children: link.label,
                       className: 'bg-primary text-primary-foreground',
                     }}
                   >
-                    <link.icon />
-                    <span>{link.label}</span>
+                    <div>
+                      <link.icon />
+                      <span>{link.label}</span>
+                    </div>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -87,12 +90,14 @@ export default function VendorDashboardLayout({
         <SidebarFooter className="p-2">
           <SidebarMenu>
             <SidebarMenuItem>
-              <Link href="/vendor/dashboard/support" legacyBehavior passHref>
-                <SidebarMenuButton tooltip={{ children: 'Support' }}>
-                  <HelpCircle />
-                  <span>Support</span>
-                </SidebarMenuButton>
-              </Link>
+               <Link href="/vendor/dashboard/support">
+                  <SidebarMenuButton asChild tooltip={{ children: 'Support' }}>
+                    <div>
+                      <HelpCircle />
+                      <span>Support</span>
+                    </div>
+                  </SidebarMenuButton>
+                </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
