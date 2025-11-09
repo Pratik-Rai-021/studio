@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -36,7 +37,7 @@ export default function Testimonials() {
                 <div className="p-1 h-full">
                   <Card className="h-full flex flex-col justify-between">
                     <CardContent className="p-6 flex flex-col items-center text-center gap-4">
-                        <p className="text-muted-foreground italic">"{testimonial.quote.replace(/BookWise/g, 'EventDeck')}"</p>
+                        <p className="text-muted-foreground italic">"{testimonial.quote}"</p>
                         <div className="flex flex-col items-center mt-4">
                              {image && (
                                 <Avatar className="w-16 h-16 mb-2">
@@ -60,5 +61,3 @@ export default function Testimonials() {
     </section>
   );
 }
-
-    

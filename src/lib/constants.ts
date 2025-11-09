@@ -1,3 +1,4 @@
+
 export type Service = {
   id: string;
   title: string;
@@ -56,21 +57,21 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Sarah L.',
     title: 'Wedding Planner',
     quote:
-      "BookWise made finding the perfect caterer for my client's wedding a breeze. The platform is intuitive and the vendor quality is exceptional. Highly recommended!",
+      "EventDeck made finding the perfect caterer for my client's wedding a breeze. The platform is intuitive and the vendor quality is exceptional. Highly recommended!",
     imageId: 'testimonial-1',
   },
   {
     name: 'Mike R.',
     title: 'Corporate Event Manager',
     quote:
-      'I use BookWise for all our company events. The AI concierge is a game-changer for finding vendors that fit our specific needs and budget. It saves me hours of work.',
+      'I use EventDeck for all our company events. The AI concierge is a game-changer for finding vendors that fit our specific needs and budget. It saves me hours of work.',
     imageId: 'testimonial-2',
   },
   {
     name: 'Emily C.',
     title: 'Birthday Party Host',
     quote:
-      "Planning my son's birthday was so much easier with BookWise. I found an amazing DJ and a bouncy castle vendor in minutes. The booking process was seamless.",
+      "Planning my son's birthday was so much easier with EventDeck. I found an amazing DJ and a bouncy castle vendor in minutes. The booking process was seamless.",
     imageId: 'testimonial-3',
   },
 ];
