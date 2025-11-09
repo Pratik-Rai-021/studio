@@ -1,11 +1,7 @@
-import type { Icon } from 'lucide-react';
-import { Music, Tent, UtensilsCrossed, Camera, Flower2, Mic } from 'lucide-react';
-
 export type Service = {
   id: string;
   title: string;
   description: string;
-  icon: Icon;
   imageId: string;
 };
 
@@ -14,42 +10,36 @@ export const SERVICES: Service[] = [
     id: 'dj',
     title: 'DJ Services',
     description: 'Top-rated DJs to keep your party alive all night long.',
-    icon: Music,
     imageId: 'service-dj',
   },
   {
     id: 'tent',
     title: 'Tent & Decor',
     description: 'Beautiful and sturdy tents for any outdoor occasion.',
-    icon: Tent,
     imageId: 'service-tent',
   },
   {
     id: 'catering',
     title: 'Catering',
     description: 'Delicious multi-cuisine options to delight your guests.',
-    icon: UtensilsCrossed,
     imageId: 'service-catering',
   },
     {
     id: 'photography',
     title: 'Photography',
     description: 'Capture your precious moments with our professional photographers.',
-    icon: Camera,
     imageId: 'service-photography',
   },
   {
     id: 'decoration',
     title: 'Decoration',
     description: 'Stunning and creative decorations to transform your venue.',
-    icon: Flower2,
     imageId: 'service-decoration',
   },
   {
     id: 'mc',
     title: 'Master of Ceremony',
     description: 'Engaging and professional MCs to host your event smoothly.',
-    icon: Mic,
     imageId: 'service-mc',
   },
 ];
