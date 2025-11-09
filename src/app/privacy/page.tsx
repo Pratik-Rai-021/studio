@@ -1,6 +1,15 @@
+'use client';
+
 import PageTransition from '@/components/animations/page-transition';
+import { useEffect, useState } from 'react';
 
 export default function PrivacyPage() {
+  const [date, setDate] = useState('');
+
+  useEffect(() => {
+    setDate(new Date().toLocaleDateString());
+  }, []);
+
   const clauses = [
     {
       title: '1. Data Collection',
@@ -38,7 +47,7 @@ export default function PrivacyPage() {
         <div className="container mx-auto py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl font-headline font-bold text-center mb-2">Privacy Policy</h1>
-            <p className="text-center text-muted-foreground mb-12">Last updated: {new Date().toLocaleDateString()}</p>
+            <p className="text-center text-muted-foreground mb-12">Last updated: {date}</p>
             
             <div className="space-y-8">
               {clauses.map((clause) => (
