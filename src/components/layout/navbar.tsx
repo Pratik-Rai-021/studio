@@ -16,6 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useEffect, useState } from 'react';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -28,6 +29,12 @@ export default function Navbar() {
   const isMobile = useIsMobile();
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -74,8 +81,8 @@ export default function Navbar() {
             <span className="font-bold font-headline sm:inline-block">BookWise Events</span>
           </Link>
         </div>
-
-        {isMobile ? (
+        
+        {isClient && (isMobile ? (
           <div className="flex flex-1 items-center justify-end space-x-2">
              {user && <UserMenu />}
             <Sheet>
@@ -134,7 +141,7 @@ export default function Navbar() {
               )}
             </div>
           </>
-        )}
+        ))}
       </div>
     </header>
   );
