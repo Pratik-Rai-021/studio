@@ -4,7 +4,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User",
       "type": "object",
-      "description": "Represents a user of the BookWise Events platform.",
+      "description": "Represents a user of the EventDeck platform.",
       "properties": {
         "id": {
           "type": "string",
@@ -44,7 +44,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Vendor",
       "type": "object",
-      "description": "Represents a vendor on the BookWise Events platform.",
+      "description": "Represents a vendor on the EventDeck platform.",
       "properties": {
         "id": {
           "type": "string",
@@ -307,7 +307,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Admin",
       "type": "object",
-      "description": "Represents an administrator of the BookWise Events platform.",
+      "description": "Represents an administrator of the EventDeck platform.",
       "properties": {
         "id": {
           "type": "string",
@@ -704,3 +704,4 @@
     "reasoning": "The Firestore data structure is designed to ensure authorization independence, clarity, and scalability. It uses denormalization for authorization, structural segregation for homogeneous security postures, and consistent access modeling patterns.\n\nAuthorization Independence:\n\n*   Access control lists, particularly for collaborative entities, are denormalized to avoid `get()` calls in security rules. For example, the `members` map in collaboration-based collections are duplicated across subcollections where access depends on group membership.\n\nSecure List Operations (QAPs):\n\n*   Structural segregation is used to enable secure list operations.  Collections are segregated based on access requirements.  For instance, public and private data are stored in separate collections to allow listing public data without complex filtering in rules.\n*   Path-based ownership is employed where applicable.  For example, User owned data is nested under `/users/{userId}` which easily allows a user to `list` their own resources without exposing other user's resources.\n\nMembership Map:\n\nThe `members` map is the basis for access control to collaborative entities. It explicitly defines the roles of each user, enabling straightforward and secure rules."
   }
 }
+    

@@ -62,7 +62,7 @@ export default function LoginPage() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
-            <CardDescription>Sign in to continue to BookWise Events</CardDescription>
+            <CardDescription>Sign in to continue to EventDeck</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -110,3 +110,5 @@ export default function LoginPage() {
     </PageTransition>
   );
 }
+
+    

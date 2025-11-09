@@ -1,5 +1,5 @@
 /**
- * @fileOverview Firestore Security Rules for BookWise Events Platform
+ * @fileOverview Firestore Security Rules for EventDeck Platform
  *
  * Core Philosophy:
  * This ruleset enforces a combination of user-ownership, role-based access control (using a designated 'admins' collection), and public read access where appropriate.  It leans towards stricter authorization requirements, with the understanding that data validation will be implemented in the application code during the prototyping phase.
@@ -327,3 +327,4 @@ service cloud.firestore {
     }
   }
 }
+    

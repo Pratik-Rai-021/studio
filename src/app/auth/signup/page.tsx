@@ -66,7 +66,7 @@ export default function SignupPage() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
-            <CardDescription>Join BookWise Events to start planning your perfect event.</CardDescription>
+            <CardDescription>Join EventDeck to start planning your perfect event.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -127,3 +127,5 @@ export default function SignupPage() {
     </PageTransition>
   );
 }
+
+    

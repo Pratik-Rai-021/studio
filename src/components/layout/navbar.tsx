@@ -25,26 +25,21 @@ const NAV_LINKS = [
   { href: '/vendor/dashboard', label: 'For Vendors' },
 ];
 
-export default function Navbar() {
-  const isMobile = useIsMobile();
-  const { user, isUserLoading } = useUser();
+// Helper function to get user initials
+const getInitials = (email: string | null | undefined) => {
+  return email ? email.charAt(0).toUpperCase() : 'U';
+};
+
+// UserMenu sub-component
+const UserMenu = () => {
+  const { user } = useUser();
   const auth = useAuth();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
 
   const handleLogout = async () => {
     await signOut(auth);
   };
 
-  const getInitials = (email: string | null | undefined) => {
-    return email ? email.charAt(0).toUpperCase() : 'U';
-  };
-
-  const UserMenu = () => (
+  return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -71,6 +66,33 @@ export default function Navbar() {
       </DropdownMenuContent>
     </DropdownMenu>
   );
+};
+
+
+export default function Navbar() {
+  const isMobile = useIsMobile();
+  const { user, isUserLoading } = useUser();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Render a placeholder or null on the server and during initial client render
+  if (!isClient) {
+    return (
+        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div className="container flex h-14 max-w-screen-2xl items-center">
+                 <div className="mr-4 flex">
+                  <Link href="/" className="mr-6 flex items-center space-x-2">
+                    <PartyPopper className="h-6 w-6 text-primary" />
+                    <span className="font-bold font-headline sm:inline-block">EventDeck</span>
+                  </Link>
+                </div>
+            </div>
+        </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -78,11 +100,11 @@ export default function Navbar() {
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <PartyPopper className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline sm:inline-block">BookWise Events</span>
+            <span className="font-bold font-headline sm:inline-block">EventDeck</span>
           </Link>
         </div>
         
-        {isClient && (isMobile ? (
+        {isMobile ? (
           <div className="flex flex-1 items-center justify-end space-x-2">
              {user && <UserMenu />}
             <Sheet>

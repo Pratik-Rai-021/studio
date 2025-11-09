@@ -6,7 +6,7 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'BookWise Events',
+  title: 'EventDeck',
   description: 'Your one-stop solution for event planning.',
 };
 
@@ -35,3 +35,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    
