@@ -58,13 +58,13 @@ export default function AiConciergePage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto max-w-4xl py-16 px-4">
+      <div className="container mx-auto max-w-4xl py-12 md:py-16 px-4">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-headline font-bold">AI Event Concierge</h1>
-          <p className="mt-2 text-lg text-muted-foreground">Let our AI help you find the perfect vendors and packages for your event.</p>
+          <h1 className="text-3xl sm:text-4xl font-headline font-bold">AI Event Concierge</h1>
+          <p className="mt-2 text-base md:text-lg text-muted-foreground">Let our AI help you find the perfect vendors and packages for your event.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           <Card>
             <CardHeader>
               <CardTitle>Tell Us What You Need</CardTitle>
@@ -126,13 +126,15 @@ export default function AiConciergePage() {
             </CardHeader>
             <CardContent>
               {isLoading ? (
-                <div className="flex justify-center items-center h-full">
+                <div className="flex justify-center items-center h-full min-h-64">
                   <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
               ) : recommendations ? (
                 <div className="prose dark:prose-invert max-w-none text-sm whitespace-pre-wrap">{recommendations}</div>
               ) : (
-                <p className="text-muted-foreground text-center">Your recommendations will appear here.</p>
+                <div className="flex justify-center items-center h-full min-h-64 text-muted-foreground text-center">
+                  <p>Your recommendations will appear here.</p>
+                </div>
               )}
             </CardContent>
           </Card>

@@ -20,8 +20,8 @@ export default function VendorDashboardPage() {
     const rating = 4.8;
     
     return (
-        <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-8">
+        <div className="grid gap-6 md:gap-8 lg:grid-cols-3">
+            <div className="lg:col-span-2 space-y-6 md:space-y-8">
                 <Card>
                     <CardHeader>
                         <CardTitle className="font-headline">Welcome to your Dashboard!</CardTitle>
@@ -29,14 +29,14 @@ export default function VendorDashboardPage() {
                     </CardHeader>
                     <CardContent>
                         {/* Placeholder for stats */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                             <div>
                                 <p className="text-2xl font-bold">{upcomingBookings}</p>
-                                <p className="text-sm text-muted-foreground">Upcoming Bookings</p>
+                                <p className="text-sm text-muted-foreground">Upcoming</p>
                             </div>
                             <div>
                                 <p className="text-2xl font-bold">₹{pendingPayout.toLocaleString('en-IN')}</p>
-                                <p className="text-sm text-muted-foreground">Pending Payout</p>
+                                <p className="text-sm text-muted-foreground">Payout</p>
                             </div>
                             <div>
                                 <p className="text-2xl font-bold">{newLeads}</p>
@@ -44,7 +44,7 @@ export default function VendorDashboardPage() {
                             </div>
                              <div>
                                 <p className="text-2xl font-bold">{rating}/5</p>
-                                <p className="text-sm text-muted-foreground">Your Rating</p>
+                                <p className="text-sm text-muted-foreground">Rating</p>
                             </div>
                         </div>
                     </CardContent>
@@ -55,9 +55,9 @@ export default function VendorDashboardPage() {
                         <CardTitle className="font-headline">Compliance Status</CardTitle>
                         <CardDescription>Earn badges by completing verification steps. More badges increase user trust.</CardDescription>
                     </CardHeader>
-                    <CardContent className="flex flex-wrap gap-4">
+                    <CardContent className="flex flex-wrap gap-2 sm:gap-4">
                        {complianceBadges.map(badge => (
-                           <Badge key={badge.title} variant={badge.earned ? "default" : "outline"} className="py-2 px-4 text-sm">
+                           <Badge key={badge.title} variant={badge.earned ? "default" : "outline"} className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
                                <badge.icon className={`mr-2 h-4 w-4 ${badge.earned ? '' : 'text-muted-foreground'}`} />
                                {badge.title}
                            </Badge>
@@ -69,7 +69,7 @@ export default function VendorDashboardPage() {
 
             </div>
 
-            <div className="lg:col-span-1 space-y-8">
+            <div className="lg:col-span-1 space-y-6 md:space-y-8">
                 <OnboardingChecklist />
                 <Card>
                     <CardHeader>

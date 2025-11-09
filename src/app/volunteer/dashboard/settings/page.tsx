@@ -26,14 +26,14 @@ export default function VolunteerSettingsPage() {
   return (
     <PageTransition>
       <div className="mb-8">
-        <h1 className="text-3xl font-headline font-bold">Volunteer Settings</h1>
+        <h1 className="text-2xl sm:text-3xl font-headline font-bold">Volunteer Settings</h1>
         <p className="text-muted-foreground">Manage your profile and availability.</p>
       </div>
 
       <Tabs defaultValue="profile" orientation="vertical" className="grid md:grid-cols-4 gap-8">
         <TabsList className="grid md:flex md:flex-col md:items-start md:justify-start h-auto bg-transparent p-0 border-none">
-          <TabsTrigger value="profile" className="w-full justify-start">Profile</TabsTrigger>
-          <TabsTrigger value="availability" className="w-full justify-start">Availability</TabsTrigger>
+          <TabsTrigger value="profile" className="w-full justify-start text-base md:text-sm">Profile</TabsTrigger>
+          <TabsTrigger value="availability" className="w-full justify-start text-base md:text-sm">Availability</TabsTrigger>
         </TabsList>
         
         <div className="md:col-span-3">

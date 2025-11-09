@@ -115,7 +115,7 @@ export default function VendorDashboardLayout({
       <SidebarInset>
         <header className="sticky top-0 z-40 flex h-14 w-full items-center justify-between gap-4 border-b bg-background/95 px-4 shadow-sm backdrop-blur-sm md:justify-end">
           <SidebarTrigger className="md:hidden" />
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Button variant="ghost" size="icon">
               <Bell className="h-5 w-5" />
               <span className="sr-only">Notifications</span>
@@ -128,7 +128,7 @@ export default function VendorDashboardLayout({
             </Avatar>
           </div>
         </header>
-        <main className="flex-1 p-4 md:p-6 lg:p-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <PageTransition>{children}</PageTransition>
         </main>
       </SidebarInset>

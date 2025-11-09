@@ -73,7 +73,7 @@ export default function SettingsPage() {
   if (!isMounted || isUserLoading) {
     return (
         <PageTransition>
-            <div className="container mx-auto max-w-4xl py-16 px-4">
+            <div className="container mx-auto max-w-5xl py-12 md:py-16 px-4">
                 <div className="mb-8">
                     <Skeleton className="h-9 w-48" />
                     <Skeleton className="h-6 w-72 mt-2" />
@@ -93,7 +93,7 @@ export default function SettingsPage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto max-w-5xl py-16 px-4">
+      <div className="container mx-auto max-w-5xl py-12 md:py-16 px-4">
         <div className="mb-8">
           <h1 className="text-3xl font-headline font-bold">Settings</h1>
           <p className="text-muted-foreground">Manage your account and preferences.</p>
@@ -101,9 +101,9 @@ export default function SettingsPage() {
 
         <Tabs defaultValue="profile" orientation="vertical" className="grid md:grid-cols-4 gap-8">
           <TabsList className="grid md:flex md:flex-col md:items-start md:justify-start h-auto bg-transparent p-0 border-none">
-            <TabsTrigger value="profile" className="w-full justify-start">Profile</TabsTrigger>
-            <TabsTrigger value="account" className="w-full justify-start">Account</TabsTrigger>
-            <TabsTrigger value="appearance" className="w-full justify-start">Appearance</TabsTrigger>
+            <TabsTrigger value="profile" className="w-full justify-start text-base md:text-sm">Profile</TabsTrigger>
+            <TabsTrigger value="account" className="w-full justify-start text-base md:text-sm">Account</TabsTrigger>
+            <TabsTrigger value="appearance" className="w-full justify-start text-base md:text-sm">Appearance</TabsTrigger>
           </TabsList>
           
           <div className="md:col-span-3">

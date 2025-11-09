@@ -17,13 +17,13 @@ export default function ContactPage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto max-w-6xl py-16 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-6xl py-12 md:py-16 px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <h1 className="text-4xl font-headline font-bold">Get in Touch</h1>
-          <p className="mt-2 text-lg text-muted-foreground">We're here to help with any questions you may have.</p>
+          <h1 className="text-3xl sm:text-4xl font-headline font-bold">Get in Touch</h1>
+          <p className="mt-2 text-base md:text-lg text-muted-foreground">We're here to help with any questions you may have.</p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
           <div className="lg:col-span-2">
             <Card>
               <CardHeader>

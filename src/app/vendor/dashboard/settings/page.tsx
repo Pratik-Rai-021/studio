@@ -34,15 +34,15 @@ export default function VendorSettingsPage() {
   return (
     <PageTransition>
       <div className="mb-8">
-        <h1 className="text-3xl font-headline font-bold">Vendor Settings</h1>
+        <h1 className="text-2xl sm:text-3xl font-headline font-bold">Vendor Settings</h1>
         <p className="text-muted-foreground">Manage your business profile and payout details.</p>
       </div>
 
       <Tabs defaultValue="profile" orientation="vertical" className="grid md:grid-cols-4 gap-8">
         <TabsList className="grid md:flex md:flex-col md:items-start md:justify-start h-auto bg-transparent p-0 border-none">
-          <TabsTrigger value="profile" className="w-full justify-start">Business Profile</TabsTrigger>
-          <TabsTrigger value="payouts" className="w-full justify-start">Payouts</TabsTrigger>
-          <TabsTrigger value="compliance" className="w-full justify-start">Compliance</TabsTrigger>
+          <TabsTrigger value="profile" className="w-full justify-start text-base md:text-sm">Business Profile</TabsTrigger>
+          <TabsTrigger value="payouts" className="w-full justify-start text-base md:text-sm">Payouts</TabsTrigger>
+          <TabsTrigger value="compliance" className="w-full justify-start text-base md:text-sm">Compliance</TabsTrigger>
         </TabsList>
         
         <div className="md:col-span-3">

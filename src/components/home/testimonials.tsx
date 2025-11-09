@@ -18,7 +18,7 @@ export default function Testimonials() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold font-headline">What Our Users Say</h2>
-          <p className="mt-2 text-lg text-muted-foreground">
+          <p className="mt-2 text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
             Trusted by event planners and hosts across the country.
           </p>
         </div>
@@ -27,13 +27,13 @@ export default function Testimonials() {
             align: 'start',
             loop: true,
           }}
-          className="w-full max-w-4xl mx-auto"
+          className="w-full max-w-sm sm:max-w-xl md:max-w-4xl mx-auto"
         >
-          <CarouselContent>
+          <CarouselContent className="-ml-2 md:-ml-4">
             {TESTIMONIALS.map((testimonial, index) => {
                const image = PlaceHolderImages.find(p => p.id === testimonial.imageId);
               return (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={index} className="pl-2 md:pl-4 sm:basis-1/2 lg:basis-1/3">
                 <div className="p-1 h-full">
                   <Card className="h-full flex flex-col justify-between">
                     <CardContent className="p-6 flex flex-col items-center text-center gap-4">
@@ -54,8 +54,8 @@ export default function Testimonials() {
               </CarouselItem>
             )})}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
         </Carousel>
       </div>
     </section>

@@ -38,13 +38,13 @@ export default function CategoriesPage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto max-w-7xl py-16 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-7xl py-12 md:py-16 px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <motion.h1
             variants={container}
             initial="hidden"
             animate="visible"
-            className="text-4xl font-headline font-bold flex justify-center"
+            className="text-4xl sm:text-5xl font-headline font-bold flex justify-center"
             style={{ perspective: 1000 }}
           >
             {sentence.map((letter, index) => (
@@ -68,7 +68,7 @@ export default function CategoriesPage() {
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {CATEGORIES.map((category) => (
             <ServiceCard key={category.id} service={category} />
           ))}

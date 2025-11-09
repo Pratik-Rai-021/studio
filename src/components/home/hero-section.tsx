@@ -27,7 +27,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white">
+    <section className="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center text-center text-white px-4">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -44,7 +44,7 @@ export default function HeroSection() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="text-4xl md:text-6xl font-bold font-headline text-shadow-lg flex flex-wrap justify-center"
+          className="text-4xl sm:text-5xl md:text-6xl font-bold font-headline text-shadow-lg flex flex-wrap justify-center"
         >
           {heroText.map((word, index) => (
             <motion.span
@@ -60,7 +60,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8, ease: 'easeInOut' }}
-          className="mt-4 max-w-2xl text-lg md:text-xl text-shadow"
+          className="mt-4 max-w-lg md:max-w-2xl text-base sm:text-lg md:text-xl text-shadow"
         >
           Find and book the best vendors for your wedding, party, or corporate event.
         </motion.p>

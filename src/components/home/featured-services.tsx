@@ -8,11 +8,11 @@ export default function FeaturedServices() {
     <section className="container mx-auto px-4 md:px-6">
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold font-headline">Our Most Popular Services</h2>
-        <p className="mt-2 text-lg text-muted-foreground">
+        <p className="mt-2 text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
           Everything you need to make your event a success.
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {SERVICES.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}
