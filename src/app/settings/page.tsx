@@ -100,10 +100,10 @@ export default function SettingsPage() {
         </div>
 
         <Tabs defaultValue="profile" orientation="vertical" className="grid md:grid-cols-4 gap-8">
-          <TabsList className="grid md:flex md:flex-col md:items-start md:justify-start h-auto bg-transparent p-0 border-none">
-            <TabsTrigger value="profile" className="w-full justify-start text-base md:text-sm">Profile</TabsTrigger>
-            <TabsTrigger value="account" className="w-full justify-start text-base md:text-sm">Account</TabsTrigger>
-            <TabsTrigger value="appearance" className="w-full justify-start text-base md:text-sm">Appearance</TabsTrigger>
+          <TabsList>
+            <TabsTrigger value="profile">Profile</TabsTrigger>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="appearance">Appearance</TabsTrigger>
           </TabsList>
           
           <div className="md:col-span-3">
