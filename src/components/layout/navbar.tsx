@@ -122,9 +122,9 @@ export default function Navbar() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-                <SheetHeader className="p-4">
-                  <SheetTitle className="sr-only">Menu</SheetTitle>
-                  <SheetDescription className="sr-only">Main navigation menu for BookWise Events.</SheetDescription>
+                <SheetHeader>
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                    <SheetDescription className="sr-only">Main navigation menu for BookWise Events.</SheetDescription>
                 </SheetHeader>
                 <nav className="flex flex-col gap-4 mt-8 px-4">
                   {NAV_LINKS.map((link) => (

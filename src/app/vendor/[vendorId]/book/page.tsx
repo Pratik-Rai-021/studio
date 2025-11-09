@@ -72,8 +72,8 @@ export default function BookingPage() {
 
   return (
     <PageTransition>
-      <div className="container mx-auto max-w-4xl py-16 px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div className="container mx-auto max-w-4xl py-12 md:py-16 px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           <div>
             <Card className="flex flex-col h-full">
               {image && (

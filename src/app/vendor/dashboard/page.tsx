@@ -28,7 +28,6 @@ export default function VendorDashboardPage() {
                         <CardDescription>Here's a quick overview of your account status and upcoming tasks.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        {/* Placeholder for stats */}
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                             <div>
                                 <p className="text-2xl font-bold">{upcomingBookings}</p>
