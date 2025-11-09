@@ -8,13 +8,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { SettingsCard } from '@/components/settings/settings-card';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
-import { useUser } from '@/firebase';
+import { useUser, useAuth } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useEffect, useState } from 'react';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 export default function SettingsPage() {
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -45,6 +49,25 @@ export default function SettingsPage() {
       description: 'We have received your request. Your account will be deleted in 30 days.',
     });
   }
+
+  const handleLogout = async () => {
+    if (!auth) return;
+    try {
+      await signOut(auth);
+      toast({
+        title: 'Logged Out',
+        description: 'You have been successfully logged out.',
+      });
+      router.push('/auth/login');
+    } catch (error: any) {
+       toast({
+        variant: 'destructive',
+        title: 'Logout Failed',
+        description: error.message || 'There was an issue logging out.',
+      });
+    }
+  };
+
 
   // Render a loading state if not mounted or user is loading
   if (!isMounted || isUserLoading) {
@@ -131,6 +154,13 @@ export default function SettingsPage() {
                  <Button type="submit">Update Password</Button>
               </form>
              </SettingsCard>
+
+              <SettingsCard
+                title="Log Out"
+                description="Sign out of your account on this device."
+              >
+                <Button variant="outline" onClick={handleLogout}>Log Out</Button>
+              </SettingsCard>
 
               <SettingsCard
                 title="Delete Account"
