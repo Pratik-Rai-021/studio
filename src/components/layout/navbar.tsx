@@ -24,6 +24,7 @@ const NAV_LINKS = [
   { href: '/categories', label: 'Categories' },
   { href: '/contact', label: 'Contact Us' },
   { href: '/vendor/dashboard', label: 'For Vendors' },
+  { href: '/volunteer/signup', label: 'Become a Volunteer' },
 ];
 
 // Helper function to get user initials
