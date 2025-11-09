@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -14,7 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar as CalendarIcon, MessageSquare } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, addDays } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useEffect, useState } from 'react';
 import PageTransition from '@/components/animations/page-transition';
@@ -23,6 +24,16 @@ const bookingSchema = z.object({
   date: z.date({ required_error: 'An event date is required.' }),
   guests: z.number().min(1, 'At least 1 guest is required.'),
 });
+
+// Demo data for disabled dates
+const today = new Date();
+const disabledDays = [
+  addDays(today, 5),
+  addDays(today, 10),
+  addDays(today, 12),
+  { from: addDays(today, 20), to: addDays(today, 25) }
+];
+
 
 export default function BookingPage() {
   const params = useParams();
@@ -67,7 +78,7 @@ export default function BookingPage() {
             <Card className="flex flex-col h-full">
               {image && (
                 <div className="relative h-64 w-full">
-                  <Image src={image.imageUrl} alt={vendor.name} layout="fill" className="object-cover rounded-t-lg" data-ai-hint={image.imageHint}/>
+                  <Image src={image.imageUrl} alt={vendor.name} fill className="object-cover rounded-t-lg" data-ai-hint={image.imageHint}/>
                 </div>
               )}
               <CardHeader>
@@ -89,7 +100,7 @@ export default function BookingPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline">Book Your Event</CardTitle>
-                <CardDescription>Provide your event details.</CardDescription>
+                <CardDescription>Select an available date for your event.</CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -114,6 +125,7 @@ export default function BookingPage() {
                           selected={form.watch('date')}
                           onSelect={(date) => form.setValue('date', date as Date)}
                           initialFocus
+                          disabled={[...disabledDays, { before: today }]}
                         />
                       </PopoverContent>
                     </Popover>
