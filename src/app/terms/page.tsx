@@ -7,6 +7,7 @@ export default function TermsPage() {
   const [date, setDate] = useState('');
 
   useEffect(() => {
+    // This code runs only on the client, after hydration
     setDate(new Date().toLocaleDateString());
   }, []);
   
@@ -75,7 +76,7 @@ export default function TermsPage() {
         <div className="container mx-auto py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl font-headline font-bold text-center mb-2">Terms & Conditions</h1>
-            <p className="text-center text-muted-foreground mb-12">Last updated: {date}</p>
+            <p className="text-center text-muted-foreground mb-12">Last updated: {date || '...'}</p>
             
             <div className="space-y-8">
               {clauses.map((clause) => (

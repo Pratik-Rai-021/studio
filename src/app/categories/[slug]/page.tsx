@@ -5,21 +5,32 @@ import VendorCard from '@/components/shared/vendor-card';
 import { DEMO_VENDORS } from '@/lib/demo-data';
 import { CATEGORIES } from '@/lib/constants';
 import { useEffect, useState } from 'react';
+import type { Vendor } from '@/components/shared/vendor-card';
 
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug as string;
   
   const [category, setCategory] = useState<{id: string, title: string} | null>(null);
+  const [vendors, setVendors] = useState<Vendor[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-      const currentCategory = CATEGORIES.find((cat) => cat.id === slug);
-      setCategory(currentCategory || null);
+    setIsMounted(true);
+    const currentCategory = CATEGORIES.find((cat) => cat.id === slug);
+    if (currentCategory) {
+      setCategory(currentCategory);
+      const filteredVendors = DEMO_VENDORS.filter(
+        (vendor) => vendor.category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-') === slug
+      );
+      setVendors(filteredVendors);
+    }
   }, [slug]);
 
-  const vendors = DEMO_VENDORS.filter(
-    (vendor) => vendor.category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-') === slug
-  );
+  if (!isMounted) {
+    // Render nothing on the server and initial client render
+    return null;
+  }
 
   return (
     <PageTransition>
@@ -43,7 +54,7 @@ export default function CategoryPage() {
           </div>
         ) : (
           <div className="text-center text-muted-foreground">
-            <p>No vendors found for this category yet. Please check back later!</p>
+            {category && <p>No vendors found for this category yet. Please check back later!</p>}
           </div>
         )}
       </div>
