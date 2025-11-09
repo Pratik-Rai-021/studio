@@ -10,7 +10,7 @@ export const SERVICES: Service[] = [
   {
     id: 'venue-decor',
     title: 'Venue & Decor',
-    description: 'Stunning venues, tents, floral arrangements, and lighting.',
+    description: 'Stunning function halls, shamiana, floral arrangements, and lighting.',
     imageId: 'service-venue',
   },
   {
@@ -54,24 +54,24 @@ export type Testimonial = {
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'Sarah L.',
-    title: 'Wedding Planner',
+    name: 'Priya Sharma',
+    title: 'Wedding Planner, Hyderabad',
     quote:
-      "EventDeck made finding the perfect caterer for my client's wedding a breeze. The platform is intuitive and the vendor quality is exceptional. Highly recommended!",
+      "EventDeck made finding the perfect caterer for my client's wedding in Gachibowli a breeze. The platform is intuitive and the vendor quality is exceptional.",
     imageId: 'testimonial-1',
   },
   {
-    name: 'Mike R.',
+    name: 'Amit Kumar',
     title: 'Corporate Event Manager',
     quote:
-      'I use EventDeck for all our company events. The AI concierge is a game-changer for finding vendors that fit our specific needs and budget. It saves me hours of work.',
+      'I use EventDeck for all our company events in HITEC City. The AI concierge is a game-changer for finding vendors that fit our specific needs and budget. It saves me hours of work.',
     imageId: 'testimonial-2',
   },
   {
-    name: 'Emily C.',
+    name: 'Sunita Reddy',
     title: 'Birthday Party Host',
     quote:
-      "Planning my son's birthday was so much easier with EventDeck. I found an amazing DJ and a bouncy castle vendor in minutes. The booking process was seamless.",
+      "Planning my son's birthday was so much easier with EventDeck. I found an amazing DJ and a bouncy castle vendor in Kukatpally in minutes. The booking process was seamless.",
     imageId: 'testimonial-3',
   },
 ];
@@ -114,49 +114,49 @@ export const CATEGORIES: Service[] = [
     {
         id: 'venue-decor',
         title: 'Venue & Decor',
-        description: 'Tents, stages, floral decor, lighting, and seating arrangements.',
+        description: 'Function halls, shamiana, stages, floral decor, and lighting.',
         imageId: 'service-venue'
     },
     {
         id: 'entertainment',
         title: 'Entertainment',
-        description: 'DJs, live bands, anchors, dhol performers, and magicians.',
+        description: 'DJs, live bands, ghazal singers, anchors, and dhol performers.',
         imageId: 'service-entertainment'
     },
     {
         id: 'catering',
         title: 'Catering & Food',
-        description: 'Veg/Non-Veg packages, live counters, dessert stalls, and bartending.',
+        description: 'Hyderabadi, North Indian, and multi-cuisine packages. Live counters.',
         imageId: 'service-catering'
     },
     {
         id: 'media',
         title: 'Media & Coverage',
-        description: 'Photography, videography, drone shots, and photo booths.',
+        description: 'Candid photography, traditional videography, drones, and photo booths.',
         imageId: 'service-photography'
     },
     {
         id: 'beauty-styling',
         title: 'Beauty & Styling',
-        description: 'Bridal makeup, mehendi artists, hair stylists, and saree drapers.',
+        description: 'Bridal and groom makeup, mehendi artists, and saree draping.',
         imageId: 'service-beauty'
     },
     {
         id: 'logistics',
         title: 'Logistics & Rentals',
-        description: 'Car rentals, power backup, furniture, and portable toilets.',
+        description: 'Car rentals, AC buses, power backup, and furniture.',
         imageId: 'service-logistics'
     },
     {
         id: 'gifting',
-        title: 'Gifting & Customization',
-        description: 'Return gifts, invitation cards, and custom welcome boards.',
+        title: 'Gifting & Invitations',
+        description: 'Custom return gifts, traditional and e-invitations.',
         imageId: 'service-gifting'
     },
     {
         id: 'support',
         title: 'Event Support',
-        description: 'Bouncers, event managers, clean-up crews, and fire safety.',
+        description: 'Bouncers, event managers, cleaning crews, and valet services.',
         imageId: 'service-support'
     },
     {

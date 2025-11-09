@@ -80,7 +80,7 @@ export default function AiConciergePage() {
                       <FormItem>
                         <FormLabel>Event Requirements</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="e.g., A wedding reception for 100 guests in Hyderabad with catering and a DJ." {...field} rows={4} />
+                          <Textarea placeholder="e.g., A wedding reception for 150 guests in Jubilee Hills, Hyderabad with Hyderabadi cuisine and a live ghazal band." {...field} rows={4} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -93,7 +93,7 @@ export default function AiConciergePage() {
                       <FormItem>
                         <FormLabel>Preferences (Optional)</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="e.g., We prefer modern decor, a live band, and North Indian cuisine." {...field} rows={3} />
+                          <Textarea placeholder="e.g., We prefer traditional floral decor, and a separate stage for the bride and groom." {...field} rows={3} />
                         </FormControl>
                       </FormItem>
                     )}

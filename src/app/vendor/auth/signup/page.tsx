@@ -69,7 +69,7 @@ export default function VendorSignupPage() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-headline">Become a Vendor</CardTitle>
-            <CardDescription>Join EventDeck to reach more customers.</CardDescription>
+            <CardDescription>Join EventDeck to reach more customers in Hyderabad.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -81,7 +81,7 @@ export default function VendorSignupPage() {
                     <FormItem>
                       <FormLabel>Business Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. Royal Catering" {...field} />
+                        <Input placeholder="e.g. Charminar Catering Services" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
