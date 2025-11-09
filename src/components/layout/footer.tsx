@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { PartyPopper, Twitter, Facebook, Instagram } from 'lucide-react';
+import { Twitter, Facebook, Instagram } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Logo } from '@/components/icons/logo';
 
 export default function Footer() {
   const [year, setYear] = useState<number | null>(null);
@@ -17,7 +18,7 @@ export default function Footer() {
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           <div className="space-y-8 xl:col-span-1">
              <Link href="/" className="flex items-center space-x-2">
-                <PartyPopper className="h-8 w-8 text-primary" />
+                <Logo className="h-8 w-8 text-primary" />
                 <span className="text-2xl font-bold font-headline">EventDeck</span>
             </Link>
             <p className="text-muted-foreground text-base">
@@ -80,5 +81,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    
