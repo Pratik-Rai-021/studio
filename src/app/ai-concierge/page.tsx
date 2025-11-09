@@ -105,7 +105,7 @@ export default function AiConciergePage() {
                       <FormItem>
                         <FormLabel>Constraints (Optional)</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="e.g., Budget is approx 5 Lakhs. The event must be on a weekend in December." {...field} rows={3} />
+                          <Textarea placeholder="e.g., Budget is approx ₹5,00,000. The event must be on a weekend in December." {...field} rows={3} />
                         </FormControl>
                       </FormItem>
                     )}
