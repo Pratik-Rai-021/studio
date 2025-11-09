@@ -46,7 +46,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
       className="h-full"
     >
       <Link href={`/categories/${id}`} className="block h-full">
-        <Card className="flex flex-col text-center p-0 h-full transition-shadow duration-300 hover:shadow-xl overflow-hidden">
+        <Card className="flex flex-col text-center p-0 h-full transition-shadow duration-300 hover:shadow-xl overflow-hidden hover:bg-secondary/50">
           {image && (
                <div className="relative h-48 w-full">
                   <Image
