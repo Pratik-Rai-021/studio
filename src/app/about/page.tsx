@@ -28,7 +28,7 @@ export default function AboutPage() {
     <PageTransition>
       <div className="container mx-auto max-w-5xl py-12 md:py-16 px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-headline font-bold">About BookWise Events</h1>
+          <h1 className="text-4xl sm:text-5xl font-headline font-bold">About EventDeck Events</h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
             We are passionate about making event planning in Hyderabad simple, transparent, and memorable.
           </p>
@@ -42,7 +42,7 @@ export default function AboutPage() {
                 </p>
                 <h2 className="text-2xl font-headline font-bold mt-8">Our Story</h2>
                 <p>
-                Founded in Hyderabad, BookWise Events was born from a simple idea: what if there was one place to find and book every service needed for an event? From magnificent venues in Jubilee Hills to the best biryani caterers in the Old City, we set out to build a marketplace that celebrates the rich culture and diverse talent of our city. Today, we are proud to be the go-to platform for event planning in the region.
+                Founded in Hyderabad, EventDeck Events was born from a simple idea: what if there was one place to find and book every service needed for an event? From magnificent venues in Jubilee Hills to the best biryani caterers in the Old City, we set out to build a marketplace that celebrates the rich culture and diverse talent of our city. Today, we are proud to be the go-to platform for event planning in the region.
                 </p>
             </div>
             <div>

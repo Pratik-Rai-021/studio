@@ -8,7 +8,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'BookWise Events',
+  title: 'EventDeck Events',
   description: 'Your one-stop solution for event planning.',
 };
 

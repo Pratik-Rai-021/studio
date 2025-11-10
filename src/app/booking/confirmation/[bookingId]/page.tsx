@@ -19,7 +19,7 @@ export default function BookingConfirmationPage() {
               <CheckCircle2 className="h-10 w-10 md:h-12 md:w-12 text-green-600 dark:text-green-400" />
             </div>
             <CardTitle className="font-headline text-2xl md:text-3xl mt-4">Booking Confirmed!</CardTitle>
-            <CardDescription className="text-base md:text-lg">Thank you for choosing BookWise Events.</CardDescription>
+            <CardDescription className="text-base md:text-lg">Thank you for choosing EventDeck Events.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-muted-foreground">

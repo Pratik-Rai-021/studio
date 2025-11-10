@@ -106,7 +106,7 @@ export default function Navbar() {
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline sm:inline-block">BookWise</span>
+            <span className="font-bold font-headline sm:inline-block">EventDeck</span>
           </Link>
         </div>
         
@@ -124,7 +124,7 @@ export default function Navbar() {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <SheetHeader>
                     <SheetTitle className="sr-only">Menu</SheetTitle>
-                    <SheetDescription className="sr-only">Main navigation menu for BookWise Events.</SheetDescription>
+                    <SheetDescription className="sr-only">Main navigation menu for EventDeck Events.</SheetDescription>
                 </SheetHeader>
                 <nav className="flex flex-col gap-4 mt-8 px-4">
                   {NAV_LINKS.map((link) => (

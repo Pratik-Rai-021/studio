@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="space-y-8 md:col-span-2 xl:col-span-1">
              <Link href="/" className="flex items-center space-x-2">
                 <Logo className="h-8 w-8 text-primary" />
-                <span className="text-2xl font-bold font-headline">BookWise</span>
+                <span className="text-2xl font-bold font-headline">EventDeck</span>
             </Link>
             <p className="text-muted-foreground text-base">
               Your one-stop solution for event planning.
@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t pt-8">
-          <p className="text-base text-muted-foreground text-center">&copy; {year} BookWise Events, Inc. All rights reserved.</p>
+          <p className="text-base text-muted-foreground text-center">&copy; {year} EventDeck Events, Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>

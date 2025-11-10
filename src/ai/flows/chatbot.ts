@@ -28,7 +28,7 @@ const prompt = ai.definePrompt({
   name: 'chatbotPrompt',
   input: {schema: ChatInputSchema},
   output: {schema: ChatOutputSchema},
-  prompt: `You are BookWise AI, a friendly and helpful assistant for the BookWise Events platform, an event planning marketplace based in Hyderabad, India.
+  prompt: `You are EventDeck AI, a friendly and helpful assistant for the EventDeck Events platform, an event planning marketplace based in Hyderabad, India.
 
 Your goal is to assist users with planning their events. You can answer questions about vendors, services, the booking process, and general event planning advice.
 Keep your responses concise, friendly, and informative. Use Indian currency (₹) when mentioning prices.

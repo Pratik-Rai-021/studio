@@ -57,7 +57,7 @@ export default function VolunteerDashboardLayout({
           <Link href="/volunteer/dashboard" className="flex items-center gap-2">
             <Logo className="size-6 text-primary" />
             <span className="text-lg font-bold group-data-[collapsible=icon]:hidden">
-              BookWise
+              EventDeck
             </span>
           </Link>
           <SidebarTrigger className="hidden md:flex" />

@@ -121,7 +121,7 @@ export default function VendorSettingsPage() {
           <TabsContent value="payouts">
             <DashboardSettingsCard
               title="Payout & Banking Details"
-              description="Add your bank account details to receive payouts from BookWise."
+              description="Add your bank account details to receive payouts from EventDeck."
             >
               <form onSubmit={handleUpdatePayouts} className="space-y-6">
                 <div className="space-y-4 p-4 border rounded-md bg-secondary/50">
@@ -205,7 +205,7 @@ export default function VendorSettingsPage() {
                         Agree to Platform-Only Communication
                       </label>
                       <p className="text-sm text-muted-foreground">
-                        I agree to keep all booking-related communication within the BookWise platform.
+                        I agree to keep all booking-related communication within the EventDeck platform.
                       </p>
                     </div>
                   </div>
