@@ -1,4 +1,4 @@
-# EventDeck Events - Event Planning Marketplace
+# EventDeck - Event Planning Marketplace
 
 EventDeck Events is a modern, full-stack web application designed to be a one-stop marketplace for event planning in Hyderabad, India. It connects users with a wide range of vendors for weddings, corporate events, and parties, while also providing a platform for volunteers to find event opportunities. The platform is built with a focus on trust, security, and a seamless user experience, incorporating features like AI-powered recommendations, secure payments, and privacy-focused communication.
 
